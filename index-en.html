@@ -1,0 +1,1981 @@
+<title>Emerald Chest GDD</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Fraunces:opsz,wght,SOFT@9..144,400..800,0&family=Archivo:wght@400..700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+:root{
+  --paper:#EFF3EF;
+  --surface:#FBFCFA;
+  --surface-2:#F4F7F3;
+  --ink-900:#101A17;
+  --ink-700:#2E3E37;
+  --ink-500:#5B6B63;
+  --ink-400:#7C8C84;
+  --rule:#D6DED8;
+  --rule-soft:#E4EAE5;
+  --esm:#0B7A5B;
+  --esm-ink:#075744;
+  --esm-soft:#DCEDE4;
+  --lat:#A2652A;
+  --lat-soft:#F2E4D2;
+  --ind:#2C4A6E;
+  --ind-soft:#DDE6F0;
+  --shadow:0 1px 2px rgba(16,26,23,.05), 0 8px 24px -16px rgba(16,26,23,.22);
+
+  --display:'Fraunces', Georgia, 'Times New Roman', serif;
+  --title:'Anton', 'Archivo Black', Impact, 'Arial Narrow Bold', sans-serif;
+  --body:'Archivo', 'Helvetica Neue', Arial, sans-serif;
+  --mono:'JetBrains Mono', ui-monospace, 'SFMono-Regular', Consolas, monospace;
+
+  --measure:68ch;
+  --sidebar:264px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#0D1411;
+    --surface:#131C18;
+    --surface-2:#18221E;
+    --ink-900:#E9F0EB;
+    --ink-700:#C0CDC6;
+    --ink-500:#93A29A;
+    --ink-400:#7A8981;
+    --rule:#25322C;
+    --rule-soft:#1E2A25;
+    --esm:#41CE9E;
+    --esm-ink:#7EE3BE;
+    --esm-soft:#10312750;
+    --lat:#DBA268;
+    --lat-soft:#33231350;
+    --ind:#87B3E0;
+    --ind-soft:#16232F80;
+    --shadow:0 1px 2px rgba(0,0,0,.4), 0 8px 24px -16px rgba(0,0,0,.7);
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0D1411;
+  --surface:#131C18;
+  --surface-2:#18221E;
+  --ink-900:#E9F0EB;
+  --ink-700:#C0CDC6;
+  --ink-500:#93A29A;
+  --ink-400:#7A8981;
+  --rule:#25322C;
+  --rule-soft:#1E2A25;
+  --esm:#41CE9E;
+  --esm-ink:#7EE3BE;
+  --esm-soft:#10312750;
+  --lat:#DBA268;
+  --lat-soft:#33231350;
+  --ind:#87B3E0;
+  --ind-soft:#16232F80;
+  --shadow:0 1px 2px rgba(0,0,0,.4), 0 8px 24px -16px rgba(0,0,0,.7);
+}
+
+*{box-sizing:border-box}
+body{
+  background:var(--paper);
+  color:var(--ink-700);
+  font-family:var(--body);
+  font-size:15.5px;
+  line-height:1.62;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,h4{font-family:var(--title);color:var(--ink-900);text-wrap:balance;font-weight:400;line-height:1.05;margin:0}
+p{margin:0}
+a{color:var(--esm-ink);text-decoration-color:color-mix(in srgb, var(--esm) 40%, transparent);text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--esm);outline-offset:3px;border-radius:3px}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+html{scroll-behavior:smooth}
+
+/* ---------- shell ---------- */
+.shell{display:grid;grid-template-columns:var(--sidebar) minmax(0,1fr);gap:0;max-width:1320px;margin:0 auto}
+.rail{
+  position:sticky;top:0;align-self:start;height:100vh;overflow-y:auto;
+  padding:30px 22px 60px 26px;border-right:1px solid var(--rule);
+  background:var(--paper);
+}
+.rail__brand{font-family:var(--title);font-size:17px;font-weight:400;line-height:1.15;color:var(--ink-900);letter-spacing:0}
+.rail__brand em{display:block;font-style:normal;font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--esm-ink);margin-top:8px;font-weight:600}
+.rail nav{margin-top:26px;display:flex;flex-direction:column;gap:2px}
+.rail__grp{font-family:var(--mono);font-size:9.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--ink-400);margin:18px 0 6px}
+.rail a{display:block;padding:3px 0 3px 11px;border-left:2px solid transparent;color:var(--ink-500);text-decoration:none;font-size:13.4px;line-height:1.45}
+.rail a:hover{color:var(--ink-900)}
+.rail a.on{color:var(--esm-ink);border-left-color:var(--esm);font-weight:600}
+.cover__top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.lang-switch{display:inline-flex;gap:2px;border:1px solid var(--rule);border-radius:99px;padding:2px;background:var(--surface);font-family:var(--mono);font-size:10px;letter-spacing:.1em;font-weight:600}
+.lang-switch a,.lang-switch span{padding:4px 11px;border-radius:99px;text-decoration:none;color:var(--ink-500);line-height:1.4}
+.lang-switch a:hover{color:var(--ink-900)}
+.lang-switch span[aria-current]{background:var(--esm);color:var(--surface)}
+.main{padding:0 40px 140px;min-width:0}
+.wrap{max-width:var(--measure)}
+.wide{max-width:min(880px,100%)}
+
+/* ---------- cover ---------- */
+.cover{padding:76px 0 46px;border-bottom:1px solid var(--rule)}
+.cover__kicker{font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--lat);font-weight:600}
+.cover h1{font-size:clamp(38px,6vw,62px);letter-spacing:-.005em;margin:16px 0 0;max-width:15ch}
+.cover h1 span{color:var(--esm)}
+.cover__lede{margin-top:22px;max-width:56ch;font-size:17.5px;line-height:1.55;color:var(--ink-700)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0;margin-top:44px;border-top:1px solid var(--rule)}
+.fact{padding:16px 20px 16px 0;border-right:1px solid var(--rule-soft)}
+.fact:last-child{border-right:0}
+.fact dt{font-family:var(--mono);font-size:9.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--ink-400);font-weight:600}
+.fact dd{margin:6px 0 0;font-size:14.5px;color:var(--ink-900);font-weight:500}
+
+/* ---------- sections ---------- */
+section{padding-top:64px;scroll-margin-top:24px}
+.sec__head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;padding-bottom:10px;border-bottom:2px solid var(--ink-900);margin-bottom:26px}
+.sec__num{font-family:var(--mono);font-size:11px;font-weight:600;color:var(--esm);letter-spacing:.08em}
+.sec__head h2{font-size:27px;letter-spacing:0;flex:1}
+h3{font-size:18px;margin-top:34px;letter-spacing:0}
+h4{font-size:15px;font-family:var(--body);font-weight:700;color:var(--ink-900);margin-top:22px}
+section > .wrap > p + p, .wrap > p + p{margin-top:14px}
+.stack > * + *{margin-top:14px}
+.lede{font-size:16.5px;color:var(--ink-700)}
+
+/* ---------- chips ---------- */
+.chip{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:9.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:4px 9px;border-radius:3px;white-space:nowrap}
+.chip--ok{background:var(--esm-soft);color:var(--esm-ink)}
+.chip--wip{background:var(--lat-soft);color:var(--lat)}
+.chip--todo{background:var(--ind-soft);color:var(--ind)}
+.chip--new{background:transparent;color:var(--lat);border:1px dashed var(--lat)}
+
+/* ---------- lists ---------- */
+ul.plain{list-style:none;padding:0;margin:14px 0 0;display:flex;flex-direction:column;gap:9px}
+ul.plain > li{padding-left:17px;position:relative}
+ul.plain > li::before{content:"";position:absolute;left:0;top:.62em;width:6px;height:1.5px;background:var(--esm)}
+ul.plain strong{color:var(--ink-900)}
+ol.flow{list-style:none;counter-reset:f;padding:0;margin:14px 0 0;display:flex;flex-direction:column;gap:10px}
+ol.flow > li{counter-increment:f;padding-left:32px;position:relative}
+ol.flow > li::before{content:counter(f,decimal-leading-zero);position:absolute;left:0;top:.1em;font-family:var(--mono);font-size:10.5px;font-weight:600;color:var(--ink-400)}
+
+/* ---------- pillars ---------- */
+.pillars{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:0;margin-top:20px;border-top:1px solid var(--rule)}
+.pillar{padding:20px 22px 22px 0;border-right:1px solid var(--rule-soft)}
+.pillar:last-child{border-right:0;padding-right:0}
+.pillar h4{margin:0 0 8px;font-family:var(--title);font-size:15.5px;font-weight:400}
+.pillar p{font-size:13.8px;line-height:1.55;color:var(--ink-500)}
+
+/* ---------- tables ---------- */
+.tbl-scroll{overflow-x:auto;margin-top:18px;border:1px solid var(--rule);border-radius:5px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:13.8px;min-width:520px}
+th{font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-400);font-weight:600;text-align:left;padding:11px 14px;border-bottom:1px solid var(--rule);white-space:nowrap}
+td{padding:11px 14px;border-bottom:1px solid var(--rule-soft);vertical-align:top;color:var(--ink-700)}
+tr:last-child td{border-bottom:0}
+td strong{color:var(--ink-900)}
+td.mono{font-family:var(--mono);font-size:11.5px;color:var(--ink-500);white-space:nowrap;font-variant-numeric:tabular-nums}
+
+/* ---------- loop ---------- */
+.loop{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:20px}
+.loop__step{background:var(--surface);border:1px solid var(--rule);border-radius:4px;padding:9px 13px;font-size:13px;color:var(--ink-900);font-weight:500}
+.loop__step b{display:block;font-family:var(--mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--esm);font-weight:600;margin-bottom:3px}
+.loop__arw{color:var(--ink-400);font-size:13px}
+.loop__back{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--lat);border:1px dashed var(--lat);border-radius:4px;padding:8px 12px}
+
+/* ---------- vocab demo ---------- */
+.vocab{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:5px;overflow:hidden;margin-top:20px}
+.vocab__col{background:var(--surface);padding:18px 20px}
+.vocab__col h4{margin:0 0 12px;font-family:var(--mono);font-size:9.5px;letter-spacing:.11em;text-transform:uppercase;font-weight:600}
+.vocab__col:first-child h4{color:var(--esm-ink)}
+.vocab__col:last-child h4{color:var(--lat)}
+.vocab__pair{font-family:var(--display);font-size:17px;font-variation-settings:'SOFT' 0;color:var(--ink-900);line-height:1.5}
+.vocab__pair span{color:var(--ink-400)}
+.vocab__col:last-child .vocab__pair{color:var(--ink-500);font-style:italic}
+.vocab__note{margin-top:12px;font-size:12.5px;color:var(--ink-500);line-height:1.5}
+
+/* ---------- cast ---------- */
+.cast{display:grid;grid-template-columns:repeat(auto-fit,minmax(232px,1fr));gap:16px;margin-top:20px}
+.card{background:var(--surface);border:1px solid var(--rule);border-radius:6px;padding:17px 19px;box-shadow:var(--shadow)}
+.card h4{margin:0;font-family:var(--title);font-size:15.5px;font-weight:400}
+.card__role{font-family:var(--mono);font-size:9.5px;letter-spacing:.11em;text-transform:uppercase;color:var(--esm);font-weight:600;margin-top:5px;display:block}
+.card p{margin-top:10px;font-size:13.4px;line-height:1.55;color:var(--ink-500)}
+.card--anta .card__role{color:var(--lat)}
+.card--clickable{cursor:pointer;transition:transform .15s ease, box-shadow .15s ease;position:relative}
+.card--clickable:hover,.card--clickable:focus-visible{transform:translateY(-2px);box-shadow:0 10px 28px -10px rgba(16,26,23,.28)}
+.card__hint{display:inline-block;margin-top:14px;font-family:var(--mono);font-size:10px;letter-spacing:.09em;text-transform:uppercase;color:var(--esm-ink);font-weight:600}
+
+/* ---------- character modal ---------- */
+.char-modal-overlay{position:fixed;inset:0;background:rgba(8,14,12,.6);backdrop-filter:blur(2px);z-index:200;display:flex;align-items:flex-start;justify-content:center;padding:5vh 20px;overflow-y:auto}
+.char-modal-overlay[hidden]{display:none}
+.char-modal{background:var(--surface);border-radius:12px;box-shadow:0 30px 70px -16px rgba(0,0,0,.5);max-width:1120px;width:100%;position:relative;display:grid;grid-template-columns:380px minmax(0,1fr);overflow:hidden;margin:auto}
+.char-modal__close{position:absolute;top:16px;right:16px;width:38px;height:38px;border-radius:50%;border:1px solid var(--rule);background:var(--surface);color:var(--ink-700);font-size:20px;line-height:1;cursor:pointer;z-index:2;display:flex;align-items:center;justify-content:center;padding:0}
+.char-modal__close:hover{background:var(--surface-2);color:var(--ink-900)}
+.char-modal__portrait{position:relative;background:var(--surface-2);min-height:380px}
+.char-modal__portrait img{width:100%;height:100%;object-fit:cover;display:block;position:relative;z-index:1}
+.char-modal__fallback{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--title);font-size:110px;color:var(--esm-ink);background:linear-gradient(160deg,var(--esm-soft),var(--surface-2))}
+.char-modal__body{padding:40px 44px;overflow-y:auto;max-height:88vh}
+.char-modal__body h4{font-size:27px;margin-bottom:3px;font-variation-settings:normal}
+.char-modal__body .card__role{font-size:10.5px;margin:5px 0 18px}
+.char-modal__body p{font-size:14.8px;line-height:1.68;color:var(--ink-700);margin-top:13px}
+.char-modal__body .card__hint{display:none}
+@media (max-width:780px){
+  .char-modal{grid-template-columns:1fr}
+  .char-modal__portrait{min-height:240px}
+  .char-modal__body{padding:28px 24px;max-height:none}
+}
+.npc-list{display:flex;flex-wrap:wrap;gap:7px;margin-top:16px}
+.npc{font-size:12.5px;background:var(--surface-2);border:1px solid var(--rule);border-radius:99px;padding:4px 12px;color:var(--ink-500)}
+
+/* ---------- level ---------- */
+.level{border-top:1px solid var(--rule);padding-top:26px;margin-top:34px}
+.level:first-of-type{border-top:0}
+.level__head{display:flex;gap:18px;align-items:flex-start;flex-wrap:wrap}
+.level__num{font-family:var(--mono);font-size:30px;font-weight:600;color:var(--rule);line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums;padding-top:2px}
+.level__id{flex:1;min-width:200px}
+.level__id h3{margin:0;font-size:22px}
+.level__meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:9px;align-items:center}
+.level__pc{font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:600;color:var(--ind);background:var(--ind-soft);padding:4px 9px;border-radius:3px}
+.level__tag{font-size:12.5px;color:var(--ink-400)}
+.spec{margin:20px 0 0;display:grid;grid-template-columns:130px minmax(0,1fr);gap:0}
+.spec dt{font-family:var(--mono);font-size:9.5px;letter-spacing:.11em;text-transform:uppercase;color:var(--ink-400);font-weight:600;padding:13px 14px 13px 0;border-top:1px solid var(--rule-soft)}
+.spec dd{margin:0;padding:13px 0;border-top:1px solid var(--rule-soft);font-size:14px;color:var(--ink-700)}
+.spec dd ul.plain{margin-top:0}
+.spec dd ol.flow{margin-top:0}
+.spec dd > p + p{margin-top:10px}
+
+/* ---------- cinematic ---------- */
+.cine{margin-top:30px;border:1px solid var(--rule);border-radius:6px;background:var(--surface);overflow:hidden;box-shadow:var(--shadow)}
+.cine__head{padding:17px 20px;border-bottom:1px solid var(--rule);background:var(--surface-2)}
+.cine__head h3{margin:0;font-size:18px}
+.cine__no{font-family:var(--mono);font-size:9.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--lat);font-weight:600}
+.cine__obj{margin-top:9px;font-size:13.6px;color:var(--ink-500);line-height:1.55}
+.cine__mood{display:flex;flex-wrap:wrap;gap:6px;margin-top:11px}
+.cine__mood span{font-size:11.5px;color:var(--lat);background:var(--lat-soft);border-radius:3px;padding:3px 9px}
+.beats{list-style:none;padding:0;margin:0}
+.beat{display:grid;grid-template-columns:76px minmax(0,1fr);gap:0;border-bottom:1px solid var(--rule-soft)}
+.beat:last-child{border-bottom:0}
+.beat__t{font-family:var(--mono);font-size:10.5px;color:var(--lat);font-weight:600;padding:15px 12px 15px 20px;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.beat__b{padding:15px 20px 15px 0}
+.beat__b h4{margin:0 0 7px;font-size:13.5px}
+.beat__b p{font-size:13.4px;color:var(--ink-500);line-height:1.55}
+.beat__b p + p{margin-top:7px}
+.line{display:block;font-family:var(--display);font-size:15px;font-variation-settings:'SOFT' 0;color:var(--ink-900);border-left:2px solid var(--lat);padding:2px 0 2px 12px;margin-top:9px;line-height:1.5}
+.line b{font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--lat);display:block;font-weight:600;margin-bottom:2px}
+.audio-note{font-size:12.3px;color:var(--ink-400);margin-top:8px;font-style:italic}
+
+/* ---------- callout ---------- */
+.note{border-left:2px solid var(--esm);background:var(--esm-soft);padding:15px 18px;border-radius:0 5px 5px 0;margin-top:20px}
+.note h4{margin:0 0 7px;font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--esm-ink);font-weight:600}
+.note p{font-size:13.6px;color:var(--ink-700);line-height:1.58}
+.note p + p{margin-top:9px}
+.note--open{border-left-color:var(--lat);background:var(--lat-soft)}
+.note--open h4{color:var(--lat)}
+.note--src{border-left-color:var(--ind);background:var(--ind-soft)}
+.note--src h4{color:var(--ind)}
+
+/* ---------- open items ---------- */
+.todo-list{list-style:none;padding:0;margin:18px 0 0;display:flex;flex-direction:column;gap:0;border-top:1px solid var(--rule)}
+.todo-list li{display:flex;gap:14px;align-items:baseline;padding:11px 0;border-bottom:1px solid var(--rule-soft);font-size:14px}
+.todo-list b{color:var(--ink-900);font-weight:600;min-width:190px;font-size:13.6px}
+.todo-list span{color:var(--ink-500);font-size:13.4px}
+
+footer{margin-top:80px;padding-top:22px;border-top:1px solid var(--rule);font-size:12.5px;color:var(--ink-400);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer span{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase}
+
+.mobile-toc{display:none}
+
+@media (max-width:900px){
+  .shell{grid-template-columns:1fr}
+  .rail{display:none}
+  .main{padding:0 22px 100px}
+  .mobile-toc{display:block;margin:26px 0 0;border:1px solid var(--rule);border-radius:6px;background:var(--surface)}
+  .mobile-toc summary{padding:13px 16px;font-family:var(--mono);font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--esm-ink);font-weight:600;cursor:pointer}
+  .mobile-toc nav{padding:0 16px 16px;display:flex;flex-direction:column;gap:6px}
+  .mobile-toc a{color:var(--ink-500);text-decoration:none;font-size:14px}
+  .mobile-toc .rail__grp{margin:12px 0 2px}
+  .cover{padding-top:40px}
+  .spec{grid-template-columns:1fr}
+  .spec dt{padding-bottom:0;border-top:1px solid var(--rule-soft)}
+  .spec dd{padding-top:7px;border-top:0}
+  .beat{grid-template-columns:1fr}
+  .beat__t{padding:14px 20px 0}
+  .beat__b{padding:6px 20px 15px}
+  .vocab{grid-template-columns:1fr}
+  .pillar{border-right:0;border-bottom:1px solid var(--rule-soft);padding-right:0}
+  .pillar:last-child{border-bottom:0}
+  .fact{border-right:0;border-bottom:1px solid var(--rule-soft)}
+  .todo-list li{flex-direction:column;gap:3px}
+}
+</style>
+
+
+<div class="shell">
+<aside class="rail">
+  <div class="rail__brand">The Tremblays and the Emerald Chest<em>Game Design Document</em></div>
+  <nav id="toc">
+    <div class="rail__grp">Concept</div>
+    <a href="#vision">Vision</a>
+    <a href="#pilares">Design pillars</a>
+    <a href="#producto">Product and audience</a>
+    <div class="rail__grp">Game design</div>
+    <a href="#gameplay">Gameplay</a>
+    <a href="#loop">Core loop</a>
+    <a href="#mecanicas">Core mechanics</a>
+    <div class="rail__grp">Narrative</div>
+    <a href="#historia">Story</a>
+    <a href="#tramas">The two timelines</a>
+    <a href="#personajes">Characters</a>
+    <a href="#cinematicas">Cinematics</a>
+    <div class="rail__grp">Content</div>
+    <a href="#niveles">The ten levels</a>
+    <a href="#conveyance">Conveyance</a>
+    <div class="rail__grp">Production</div>
+    <a href="#tecnico">Technical and development</a>
+    <a href="#arte">Art and audio</a>
+    <a href="#alcance">Scope and team</a>
+    <a href="#negocio">Monetization</a>
+    <a href="#pendientes">Open items</a>
+  </nav>
+</aside>
+
+<main class="main">
+
+<header class="cover">
+  <div class="cover__top">
+    <div class="cover__kicker">Game Design Document · v1.0 Prototype</div>
+    <nav class="lang-switch" aria-label="Language"><a href="index.html" hreflang="es" lang="es">ES</a><span aria-current="true">EN</span></nav>
+  </div>
+  <h1>The Tremblays and the <span>Emerald Chest</span></h1>
+  <p class="cover__lede">A graphic adventure that helps Spanish learners internalize the language while having fun on a thrilling treasure hunt through Cartagena.</p>
+  <dl class="facts">
+    <div class="fact"><dt>Genre</dt><dd>Third-person graphic adventure</dd></div>
+    <div class="fact"><dt>Platform</dt><dd>Android · iOS · Desktop</dd></div>
+    <div class="fact"><dt>Audience</dt><dd>Ages 8–14 · ESRB E / PEGI 7</dd></div>
+    <div class="fact"><dt>Studio</dt><dd>Media Tech Tucán · Game Crafters</dd></div>
+    <div class="fact"><dt>Document</dt><dd>Jaime Meza · Patricia Domínguez · Carlos Rincón</dd></div>
+  </dl>
+  <details class="mobile-toc">
+    <summary>Document index</summary>
+    <nav>
+      <div class="rail__grp">Concept</div>
+      <a href="#vision">Vision</a><a href="#pilares">Design pillars</a><a href="#producto">Product and audience</a>
+      <div class="rail__grp">Game design</div>
+      <a href="#gameplay">Gameplay</a><a href="#loop">Core loop</a><a href="#mecanicas">Core mechanics</a>
+      <div class="rail__grp">Narrative</div>
+      <a href="#historia">Story</a><a href="#tramas">The two timelines</a><a href="#personajes">Characters</a><a href="#cinematicas">Cinematics</a>
+      <div class="rail__grp">Content</div>
+      <a href="#niveles">The ten levels</a><a href="#conveyance">Conveyance</a>
+      <div class="rail__grp">Production</div>
+      <a href="#tecnico">Technical and development</a><a href="#arte">Art and audio</a><a href="#alcance">Scope and team</a><a href="#negocio">Monetization</a><a href="#pendientes">Open items</a>
+    </nav>
+  </details>
+</header>
+
+<!-- ============ 01 VISION ============ -->
+<section id="vision">
+  <div class="sec__head"><span class="sec__num">01</span><h2>Vision</h2><span class="chip chip--ok">Complete</span></div>
+  <div class="wrap stack">
+    <p class="lede">The Tremblays, a Canadian family, have inherited an old colonial mansion in Cartagena. On arrival they dive into an intriguing treasure hunt that takes them all over the city. Intrigue, riddles and plenty of mysteries must be solved to find the <strong>Emerald Chest</strong>, but… success depends on how fast they learn Spanish.</p>
+    <p><em>The Tremblays and the Emerald Chest</em> is a third-person graphic adventure for mobile platforms with an educational focus on teaching Spanish through natural language immersion. The player controls the character directly, with real-time movement and an orbital camera, exploring richly detailed environments and interacting with objects and characters to learn Spanish nouns and adjectives without direct translations.</p>
+    <p>Gameplay centers on solving narrative riddles whose clues are written in a language the characters don't know. Every interactive object speaks its name in Spanish and offers a visual and audio cue, helping the player associate the noun or adjective with the matching object or action. The level structure is not open-world: each area is split into sections to focus exploration and optimize the learning experience.</p>
+    <p>The game uses speech balloons for dialogue, keeping the interface clean. Each character has distinct abilities and personalities —from the nature-loving daughter to the tech-savvy son— that help solve puzzles with their unique talents. An inventory system stores important items, and a journal lets the player review learned vocabulary and key clues.</p>
+  </div>
+
+  <h3>Theme, setting and genre</h3>
+  <div class="wrap">
+    <ul class="plain">
+      <li><strong>Theme.</strong> Adventure and mystery, combining cultural discovery and language learning. A treasure hunt with elements of family intrigue and cultural exploration.</li>
+      <li><strong>Setting.</strong> Cartagena, Colombia, highlighting both the city's modern side and its historic charm. The story begins in a colonial mansion and expands through museums, convents and historic tunnels. As it progresses, the setting shifts toward a more magical, fantastical style, with low lighting and visual effects that evoke an enchanted atmosphere.</li>
+      <li><strong>Genre.</strong> Third-person action-exploration graphic adventure, focused on language puzzles. Not open-world: it is divided into specific areas and themed levels that let the player concentrate on exploration without distractions.</li>
+    </ul>
+  </div>
+
+  <h3>Main objective</h3>
+  <div class="wrap stack">
+    <p>The Tremblay family must recover the legendary Emerald Chest, an ancient treasure tied to the history of Cartagena and piracy. Each family member faces unique challenges and works with the others to solve a series of riddles, overcome obstacles and explore historic places, including tunnels, fortresses and a pirate ship.</p>
+    <p>Along the way they will uncover the secrets of the past, discover the betrayal suffered by the Captain, and keep the antagonists —Gorrión in the past, the neighbor in the present— from seizing the treasure. Success lies not only in recovering the chest, but in preserving its history and the bond it represents for the family.</p>
+    <div class="note note--src">
+      <h4>Correction applied</h4>
+      <p>The original document said «discover the Captain's betrayal», which in Spanish read as if the Captain were the traitor. According to the cinematics, Rodrigo Cogollo —the Captain— is the one who <em>suffers</em> Gorrión's betrayal. Written here as «the betrayal suffered by the Captain». Confirmed as the correct reading.</p>
+    </div>
+  </div>
+
+  <h3>Aesthetics, dynamics and mechanics</h3>
+  <div class="wrap">
+    <ul class="plain">
+      <li><strong>Aesthetics.</strong> Evoke mystery, wonder and discovery within magical realism. Historic environments with a fantastical touch. Soft lighting, vivid but muted colors, especially in night-time or discovery moments.</li>
+      <li><strong>Dynamics.</strong> The player stays in a constant state of exploration and problem-solving, where learning the language is part of narrative progress. Pacing balances calm moments —free exploration— with urgent ones where solving the puzzle is required to move on.</li>
+      <li><strong>Mechanics.</strong> Direct third-person movement (WASD), inventory, taking photos, deciphering, exploration with a family chat, simple platforming, and limited areas per level. Full detail in <a href="#mecanicas">Core mechanics</a>.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ 02 PILLARS ============ -->
+<section id="pilares">
+  <div class="sec__head"><span class="sec__num">02</span><h2>Design pillars</h2><span class="chip chip--ok">Complete</span></div>
+  <div class="pillars wide">
+    <div class="pillar">
+      <h4>Third-person orbital camera</h4>
+      <p>The player controls the character directly with WASD while an orbital camera rotates freely around them, giving full control over framing to appreciate visual detail without losing sight of gameplay-critical elements: key puzzle items, alternate routes. It supports intricate environments with more flexibility in level design, and keeps a balance between environmental complexity and intuitive play.</p>
+    </div>
+    <div class="pillar">
+      <h4>Hand-painted low-poly cartoon</h4>
+      <p>Hand-painted textures over low-poly geometry, in the vein of <em>Arcane</em>: depth and visual richness without sacrificing performance. High expressiveness with a lighter polygon load, and fast iteration on visual content. The stylized art serves both the atmosphere and the narrative.</p>
+    </div>
+    <div class="pillar">
+      <h4>Organic dialogue</h4>
+      <p>Speech balloons instead of a traditional dialogue box. The player links each line directly to its character, without shifting attention to a cluttered interface, and stays inside the game world.</p>
+    </div>
+    <div class="pillar">
+      <h4>Language immersion</h4>
+      <p>Players learn Spanish through natural immersion. Dialogue, interactions and puzzles gradually expose the player to the language by combining on-screen text and audio. Solving puzzles and progressing builds vocabulary and phrase comprehension without direct translations.</p>
+    </div>
+  </div>
+
+  <h3>Influences</h3>
+  <div class="tbl-scroll wide">
+    <table>
+      <thead><tr><th>Reference</th><th>What we take</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Flatworld</strong></td><td>Dialogue in speech balloons, with no foreground dialogue box.</td></tr>
+        <tr><td><strong>Rayman</strong></td><td>Cartoon style, stylized art built on real Cartagena references.</td></tr>
+        <tr><td><strong>Arcane</strong></td><td>Hand-painted textures over simplified geometry.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note note--open">
+    <h4>Correction applied</h4>
+    <p>The original document cited <em>Diablo Resurrected</em> for its isometric camera. With the switch to direct third-person control and an orbital camera (WASD), that reference became obsolete and was removed. A replacement influence for the new camera and control scheme is still missing.</p>
+  </div>
+</section>
+
+<!-- ============ 03 PRODUCT ============ -->
+<section id="producto">
+  <div class="sec__head"><span class="sec__num">03</span><h2>Product and audience</h2><span class="chip chip--ok">Complete</span></div>
+
+  <h3>What sets this game apart</h3>
+  <div class="wrap">
+    <ul class="plain">
+      <li><strong>Language immersion through gameplay.</strong> Spanish is learned by exploring and solving riddles, not by relying on traditional translation.</li>
+      <li><strong>Realism with a magical twist.</strong> Real Cartagena settings, historic and modern, blended with magical realism.</li>
+      <li><strong>Story-driven acquisition.</strong> The motivation to learn is the mystery of the chest, not an exercise.</li>
+      <li><strong>Cultural integration.</strong> The game is steeped in Cartagena's history and culture, adding both educational and entertainment value.</li>
+      <li><strong>Non-traditional dialogue system.</strong> Text appears in the world, in comic-style balloons, not in an interface box.</li>
+    </ul>
+  </div>
+
+  <h3>Target audience</h3>
+  <div class="tbl-scroll wide">
+    <table>
+      <thead><tr><th>Segment</th><th>Profile</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Kids 8–14</strong></td><td>English-speaking school-age children.</td></tr>
+        <tr><td><strong>Language learners</strong></td><td>Young people who want to learn or improve their Spanish in a fun, interactive way.</td></tr>
+        <tr><td><strong>Parents and educators</strong></td><td>Adults looking for educational content that supports language development and problem-solving.</td></tr>
+        <tr><td><strong>Graphic adventure fans</strong></td><td>Puzzle and exploration players interested in cultural and historic settings.</td></tr>
+        <tr><td><strong>Culturally curious players</strong></td><td>Drawn to culturally diverse settings and to a story full of mystery.</td></tr>
+        <tr><td><strong>Indie community</strong></td><td>Developers and community members who follow the project's process.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Rating</h3>
+  <div class="wrap">
+    <p><strong>ESRB E / PEGI 7.</strong> Suitable for the whole family, with no graphic violence, inappropriate language or adult themes. The focus is on exploration, riddles and learning. It includes intrigue, treasure hunting and magical realism, but no intense or frightening scenes.</p>
+    <div class="note note--open">
+      <h4>To review</h4>
+      <p>Level 06 (House of the Inquisition) explicitly asks for «a bit of the horror genre», with screams, chains and a sense of being chased. We need to define how far that register can go without compromising the E / PEGI 7 rating.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 04 GAMEPLAY ============ -->
+<section id="gameplay">
+  <div class="sec__head"><span class="sec__num">04</span><h2>Gameplay</h2><span class="chip chip--ok">Complete</span></div>
+  <div class="wrap stack">
+    <p class="lede">Players explore Cartagena while solving puzzles and learning Spanish. Controlling the character in real time with WASD and an orbital camera, they interact with objects and characters, discovering nouns and adjectives that help them decipher clues and move the story forward. They collect items in an inventory and solve riddles that bring them closer to the Emerald Chest.</p>
+  </div>
+
+  <h3>Area structure</h3>
+  <div class="wrap stack">
+    <p>The game is not open-world. Each level is split into independent areas that load when the player walks through a door. Example: the level is the mansion; the study is one area that may contain several rooms, but when the player goes back to the dining room we cut and load the new area. This reduces memory load, keeps the player from feeling overwhelmed and focuses attention on the details needed to solve the riddles.</p>
+  </div>
+
+  <h3>Victory conditions</h3>
+  <div class="wrap">
+    <ul class="plain">
+      <li><strong>Primary — narrative.</strong> Complete the series of riddles and challenges that lead to recovering the Emerald Chest. Doing so triggers the final sequence that closes the story.</li>
+      <li><strong>Secondary — linguistic.</strong> Complete the collection of learned nouns and adjectives, using them in the right contexts. It can be tied to specific achievements representing full acquisition of each level's vocabulary.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ 05 CORE LOOP ============ -->
+<section id="loop">
+  <div class="sec__head"><span class="sec__num">05</span><h2>Core loop</h2><span class="chip chip--ok">Complete</span></div>
+  <div class="wrap"><p>The loop keeps the player wrapped up in discovery, learning and resolution, ensuring a smooth, educational experience reinforced by the narrative and the language challenges.</p></div>
+  <div class="loop wide">
+    <div class="loop__step"><b>01</b>Explore the environment</div><span class="loop__arw">→</span>
+    <div class="loop__step"><b>02</b>Interact and learn vocabulary</div><span class="loop__arw">→</span>
+    <div class="loop__step"><b>03</b>Solve the puzzle with that vocabulary</div><span class="loop__arw">→</span>
+    <div class="loop__step"><b>04</b>Advance the story</div><span class="loop__arw">→</span>
+    <div class="loop__step"><b>05</b>Reward: words, items, areas</div><span class="loop__arw">→</span>
+    <div class="loop__back">back to 01</div>
+  </div>
+  <div class="wrap stack" style="margin-top:22px">
+    <p><strong>Learning and progress loop.</strong> The player learns new vocabulary in a meaningful context, applies it to solve puzzles and unlock story, and progresses in parallel in the narrative and in their command of the language —which brings them closer to recovering the Emerald Chest.</p>
+  </div>
+</section>
+
+<!-- ============ 06 MECHANICS ============ -->
+<section id="mecanicas">
+  <div class="sec__head"><span class="sec__num">06</span><h2>Core mechanics</h2><span class="chip chip--wip">Draft</span></div>
+
+  <h3>Movement and camera</h3>
+  <div class="wrap stack">
+    <p>Direct third-person character control, with a free orbital camera around the character —neither isometric nor point-and-click—. The base scheme:</p>
+  </div>
+  <div class="tbl-scroll wide">
+    <table>
+      <thead><tr><th>Input</th><th>Action</th></tr></thead>
+      <tbody>
+        <tr><td class="mono">WASD</td><td>Character movement</td></tr>
+        <tr><td class="mono">Shift</td><td>Run</td></tr>
+        <tr><td class="mono">Ctrl</td><td>Crouch</td></tr>
+        <tr><td class="mono">Space</td><td>Jump</td></tr>
+        <tr><td class="mono">Mouse / right stick</td><td>Orbit the camera around the character</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note note--open">
+    <h4>Pending adaptation</h4>
+    <p>This replaces the earlier isometric point-and-click scheme throughout the document. Mobile will use <strong>on-screen virtual controls</strong> (movement joystick + touch buttons equivalent to Shift/Ctrl/Space); the desktop build uses keyboard and mouse directly. Still to define: the exact layout of those virtual controls, how interaction with objects and NPCs is triggered without clicking on them directly (a contextual button when nearby? an on-screen prompt?), and whether Level 07's dual control (father + daughter) is handled by switching characters or by two simultaneous schemes.</p>
+  </div>
+
+  <h3>Interaction and learning</h3>
+  <div class="wrap">
+    <ul class="plain">
+      <li><strong>Contextual interaction.</strong> The player walks up to an object or character and activates it with an interaction button. Doing so plays and displays the matching Spanish noun and adjective.</li>
+      <li><strong>Vocabulary acquisition.</strong> Interacting with objects gives their name and function; talking to NPCs gives vocabulary lessons in context.</li>
+      <li><strong>Audio feedback.</strong> Each new word plays its pronunciation, reinforcing the correct way to say it.</li>
+      <li><strong>Vocabulary journal.</strong> A digital log the player can check at any time, with definitions and example sentences for each entry.</li>
+      <li><strong>Interactive dialogue.</strong> Speech balloons attached to the speaker. NPCs give clues and instructions in Spanish that reinforce key vocabulary, making dialogue an essential part of progress.</li>
+    </ul>
+  </div>
+
+  <h4>Why it works: the same sign, with and without the language</h4>
+  <div class="vocab wide">
+    <div class="vocab__col">
+      <h4>If you know the language</h4>
+      <p class="vocab__pair">libro <span>púrpura</span><br>libro <span>gris</span></p>
+      <p class="vocab__note">The noun repeats, the adjective changes. The structure becomes readable on its own. (<em>purple book / gray book</em>)</p>
+    </div>
+    <div class="vocab__col">
+      <h4>If you don't know the language</h4>
+      <p class="vocab__pair">grumbert <span>culmet</span><br>grumbert <span>urnut</span></p>
+      <p class="vocab__note">The player's starting point. The game moves them from the right column to the left one without ever translating directly.</p>
+    </div>
+  </div>
+
+  <h3>Items and world</h3>
+  <div class="wrap">
+    <ul class="plain">
+      <li><strong>Inventory system.</strong> Collect key items needed to solve puzzles or progress. The player selects and uses them at the right moment, which adds a strategic element and memorizes the associated vocabulary through constant use.</li>
+      <li><strong>Take photo.</strong> A camera icon saves images to the inventory. The player collects photos of what they see, which later feed the deciphering mechanic. <em>Opportunity:</em> Julien's drone has a camera — it can be the diegetic vehicle for this mechanic in his levels, reaching framings the character can't reach on foot.</li>
+      <li><strong>Pick up / drop.</strong> Picking up puts the item in the inventory; items can —and eventually must— be placed somewhere else to create progression.</li>
+      <li><strong>Move.</strong> Push objects in the environment; the basis of environmental puzzles.</li>
+      <li><strong>Jump.</strong> Enables simple platforming.</li>
+      <li><strong>Crouch.</strong> When entering a tight space the character crouches; useful for secret spots and unlocks.</li>
+    </ul>
+  </div>
+
+  <h3>Exploration</h3>
+  <div class="wrap stack">
+    <p>It is the main mechanic. Characters move through the world, and we invite them to explore by placing visual and sound cues or small puzzles that open up more places. The <strong>simulated family chat</strong> with the other family members keeps the player immersed with jokes, tips and help.</p>
+    <p>Because each level is played with a different character or pair —the son in the mansion, the mom in the museum, the father and daughter in the tunnels—, the chat is also the thread that keeps the rest of the family present while they're off screen: at certain moments in a level a chat message fires with context, a clue or help from whoever is elsewhere in the story at that moment.</p>
+  </div>
+
+  <h3>Decipher</h3>
+  <div class="wrap stack">
+    <p>The player is given a message in an unknown language. Through exploration they collect nouns from different objects. The message opens a pop-up interface where the player drags an image onto a socket linked to each word —a matching game—: <em>«La puerta del ángel en el convento»</em> (<em>the angel's door in the convent</em>).</p>
+    <p>Any sign or text in Spanish can be translated with this mechanic. Example: there's a bathroom sign on a door; tapping it opens the decipher pop-up, the player places the noun and the adjective, and a correct answer gives a visual and audio reward.</p>
+    <p>The mechanic extends to small parts of exploration: signs, badges and other bits of communication spread across the levels.</p>
+  </div>
+
+  <h3>Puzzles</h3>
+  <div class="wrap">
+    <ul class="plain">
+      <li><strong>Progression puzzles.</strong> In minigame form: deciphering a code, arranging images and the like.</li>
+      <li><strong>Environmental puzzles.</strong> Small deductions: push a box to unlock a path, find a lever that triggers a system.</li>
+      <li><strong>Vocabulary-based puzzles.</strong> Pick the correct word or complete sentences, with immediate right/wrong feedback.</li>
+      <li><strong>Minigames.</strong> Word-image matching games and timed challenges that motivate learning. For example, in the mansion (Level 03): <strong>Frog Hunt</strong> —Julien flies his drone to get frogs of different colors out of the fountain, trapping them in a shrinking capture zone— and <strong>The Banquet</strong> —decipher a recipe in Spanish, fetch the ingredients from the pantry in the right quantity and prepare it with the action and time each step calls for—. Both reinforce Spanish vocabulary.</li>
+    </ul>
+  </div>
+
+  <h3>Progression and encounters</h3>
+  <div class="wrap">
+    <ul class="plain">
+      <li><strong>Level progression.</strong> Each new set of words unlocks access to new areas; completing levels grants rewards —items or new dialogue—.</li>
+      <li><strong>NPC quests.</strong> Tasks that require specific vocabulary, with conversations that adapt to what the player has already learned.</li>
+      <li><strong>Random encounters.</strong> Unexpected NPCs or situations that require using new words in unique contexts.</li>
+      <li><strong>Limited areas per level.</strong> Keeps the player from feeling overwhelmed and ensures no crucial information is missed.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ 07 STORY ============ -->
+<section id="historia">
+  <div class="sec__head"><span class="sec__num">07</span><h2>Story</h2><span class="chip chip--wip">Draft</span></div>
+  <div class="wrap stack">
+    <p class="lede">The Tremblays, a Canadian family, inherit an old colonial mansion in Cartagena. On arrival they find themselves caught up in a treasure hunt to recover the legendary Emerald Chest, an ancient treasure tied to the history of piracy.</p>
+    <p>The search won't be easy. As they explore historic places and solve riddles, they must learn Spanish to decipher the clues and move forward. Each family member brings unique skills to overcome challenges and uncover secrets.</p>
+  </div>
+
+  <h3>The present-day thread, level by level</h3>
+  <div class="wrap stack">
+    <p>This table didn't exist as such: the present-day story was scattered across the «Objective» field of each of the ten level sheets, never readable in one pass. Here it is rebuilt as a single narrative line — each level treated as a chapter with its subject and its closing twist, following the rule of <a href="#tramas">the cinematic as a hinge</a>. The past-timeline cinematics that act as bridges were already mapped in <a href="#tramas">The two timelines</a>; they are cited here only for context.</p>
+  </div>
+  <div class="tbl-scroll wide">
+    <table>
+      <thead><tr><th>Level</th><th>What the present tells</th><th>Ends with</th></tr></thead>
+      <tbody>
+        <tr><td class="mono">01</td><td>The family gets <strong>the news</strong>: they have inherited a colonial mansion in Cartagena. They pack their bags.</td><td>They leave Canada.</td></tr>
+        <tr><td class="mono">02</td><td>At the airport, first contact with the language and with Cartagena through a flyer and NPCs who don't understand them.</td><td>They arrive in Cartagena. <em>Hinge: Cinematic #1, The Prologue.</em></td></tr>
+        <tr><td class="mono">03</td><td>They arrive at the mansion. The whole family explores the house —the dad recognizes the pirate past in paintings and statues, the daughter notices the inscription on the fountain—, while Julien and Éliane hunt frogs and help with the banquet. In the library, with Leti's help, they find the <strong>family journal</strong>.</td><td>They recover the journal. <em>Hinge: Cinematic #4, To Rescue the Chest.</em></td></tr>
+        <tr><td class="mono">04</td><td>In a secret room of the mansion a <strong>page from the journal</strong> turns up with three places marked and an «X» over Fort San Felipe: the first real clue toward the chest.</td><td>The destination is revealed: Fort San Felipe. <em>Hinge: Cinematic #2, Gorrión's Betrayal.</em></td></tr>
+        <tr><td class="mono">05</td><td>The journal is no longer in the mansion — the neighbor has it. Julien sneaks into his house unseen to get it back, and along the way sees some of what the neighbor has been keeping.</td><td>They recover the journal; first visible crack in the neighbor. <em>No cinematic in this proposal.</em></td></tr>
+        <tr><td class="mono">06</td><td>Lucía, alone and at night, explores the House of the Inquisition. She finds a door with the <strong>same mark as the journal</strong>: the link between the mansion, the Inquisition and the tunnels is confirmed.</td><td>The way into the tunnels opens. <em>«The rupture» phase of Lucía's arc.</em></td></tr>
+        <tr><td class="mono">07</td><td>Étienne and Éliane travel through the tunnels under the bay, deciphering the pirate journal to make their way to the fort.</td><td>They reach Fort San Felipe. <em>Hinge: Cinematic #5, The Ship.</em></td></tr>
+        <tr><td class="mono">08</td><td>Exploring the convent and descending the spiral staircase; the old pirate rail system for hauling the treasure is restored.</td><td>The transport route is operational. <em>No cinematic in this proposal.</em></td></tr>
+        <tr><td class="mono">09</td><td>The neighbor and his henchmen race toward the ship, already knowing where it is. Julien must get ahead of them and stop them.</td><td>Julien stops the neighbor just before he boards. <em>Hinge: Cinematic #6, The Emerald Chest.</em></td></tr>
+        <tr><td class="mono">10</td><td>The whole family converges on the ship — Lucía from the stern, Julien with the neighbor already subdued, Étienne and Éliane through the mansion's tunnel—. Together they solve the two-key riddle and find the <strong>Emerald Chest</strong>.</td><td>Climax: the two timelines end in the same place.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="note note--open">
+    <h4>Seams that need explicit stitching</h4>
+    <p><strong>How the neighbor gets the journal between Level 03 and Level 05.</strong> The GDD never shows it: the family finds it in the library in Level 03, and by Level 05 it's in the neighbor's office. A scene is needed to justify it —it could be as simple as a careless moment, a visit from the neighbor to the mansion, or an off-screen theft told through the family chat.</p>
+    <p><strong>What exactly happens to the neighbor in Level 09.</strong> «Julien stops him» could mean he locks him up, reports him to the guards, or confronts him directly. Level 10 says he arrives «with the neighbor», which suggests he ends up in custody or cooperating under duress — the tone of that transition is worth deciding, because it changes whether the neighbor is still a threat in the climax or already neutralized.</p>
+    <p><strong>Levels 08 and 09 with no hinge to the past.</strong> It's the longest stretch of the campaign —three levels in a row, 07 to 09— with no cut to the Captain's timeline before the close in Level 10. Confirm whether that's the intended pacing (sustained tension in the present before the finale) or whether a cinematic should move to spread them out better.</p>
+  </div>
+
+  <h3>Beat sheet — level by level</h3>
+  <div class="wrap stack">
+    <p>Consolidated version, the most recent and most detailed take on the present-day plot. It rewrites the earlier list of events, incorporating everything defined about Cogollo's and Gorrión's past, and closes almost every seam this document had left open. Where it clashes with the individual sheets of the ten levels —section <a href="#niveles">The ten levels</a>—, <strong>this beat sheet takes precedence</strong> until a reconciliation pass is done.</p>
+  </div>
+
+  <h4>Seams now resolved</h4>
+  <div class="tbl-scroll wide">
+    <table>
+      <thead><tr><th>Open point</th><th>Resolution</th></tr></thead>
+      <tbody>
+        <tr><td><strong>The reason for the hotel-museum</strong></td><td>Lucía proposes it shortly after settling in: she wants to anchor the family to Cartagena in a concrete way. Étienne is excited about the history, Julien about the renovation project with technology, Éliane about the garden and the fountain. It kicks off the renovation and, with it, the discovery of the secret room.</td></tr>
+        <tr><td><strong>Three places or four</strong></td><td>There are <strong>four</strong>: the mansion itself (origin, not destination — it's where Cogollo hid his study), the House of the Inquisition, La Popa Convent, and Fort San Felipe marked with an X as the final destination.</td></tr>
+        <tr><td><strong>La Popa vs. the Level 08 Convent</strong></td><td>They merge: «The Convent» of Level 08 <strong>is</strong> La Popa Convent.</td></tr>
+        <tr><td><strong>Two books, not one</strong></td><td>The <strong>journal</strong> (library, Level 03) is Cogollo's personal account — his story, the betrayal, the mention of Gorrión, the map of the four places. The <strong>older book</strong> (stolen from the secret room later on) is his <strong>technical notebook</strong>: exact maps, documented traps, notes on the vault. With it, the neighbor stays one step ahead in the tunnels.</td></tr>
+        <tr><td><strong>How the neighbor gets the journal</strong></td><td>Two separate thefts, not one — see below.</td></tr>
+        <tr><td><strong>The ghost story</strong></td><td>It draws on a real Cartagena legend: <strong>la Sarnosa</strong>, a nun expelled from La Popa Convent whose spirit is said to wander the hill. Cogollo doesn't invent it — he finds it already circulating and uses it to keep the curious away during his night-time work.</td></tr>
+        <tr><td><strong>How the family learns the neighbor is a Gorrión</strong></td><td>In two steps, not one — see below.</td></tr>
+        <tr><td><strong>Dad and daughter trapped in a tunnel</strong></td><td>It happens inside Level 07 itself — a mid-level obstacle, not a separate earlier discovery.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h4>The legend of la Sarnosa — how it's told</h4>
+  <div class="wrap stack">
+    <p>It isn't told all at once; it's assembled from loose pieces the player picks up across levels. In Level 08, a local NPC tells the legend of la Sarnosa. The journal or the technical notebook reveals that Cogollo, while looking for access to the caverns from that side, used and fed that legend to keep the curious away during his night-time digging. In Level 06, the journal's mark on the door of the House of the Inquisition confirms the physical link between the mansion, the Inquisition and the tunnels — an echo of the same network that also runs through La Popa. Only at the end, with the journal and the notebook fully deciphered, does the family understand how far Cogollo manipulated local folklore in his favor — the kind of reframing that Étienne, historian of the odd, especially enjoys.</p>
+  </div>
+
+  <h4>The neighbor's two thefts</h4>
+  <div class="wrap stack">
+    <p><strong>First theft — the journal, at the welcome dinner (Level 04).</strong> It isn't a break-in: it's a con pulled off in person, in front of the whole family, with nobody noticing until hours later. Étienne carries the journal everywhere, fascinated, even though he doesn't fully understand what it says. During dinner, the neighbor's interest in the fountain and the house makes Lucía uneasy; the butlers step in more than once to deflect his questions. Étienne, oblivious to the tension, shows the journal — and the neighbor switches tactics: he flatters him, praises his work, feeds his enthusiasm. Near the end he takes him to see a <strong>large painting of the siege of Cartagena</strong> that has hung in the mansion since Cogollo's time, challenges him to identify it —Étienne instantly recognizes it as the English siege of 1741— and points out a carved detail on the frame. Since the journal gets in the way of examining the carving up close, the neighbor offers to hold it; in the commotion of an impromptu party with vallenato music by the fountain, the Tremblays forget it in his hands. As he leaves, the butlers ask for the book and he hands it back without resistance. Later that night, Étienne goes to check the secret room and finds the cover is the original journal's, but inside there are only <strong>Chinese takeout menus</strong> — the neighbor swapped the contents during the «favor».</p>
+    <p><strong>Second theft — the technical notebook.</strong> It happens later, when the neighbor, investigating on his own, finds the secret room under the fountain. This time he doesn't need the journal —he already has it—; he takes Cogollo's technical notebook, with documented maps and traps, which gives him a real advantage in the tunnels.</p>
+  </div>
+
+  <h4>How the family learns the neighbor is a Gorrión</h4>
+  <div class="wrap stack">
+    <p><strong>Step 1 — the suspicion (Level 03/04).</strong> Reading the journal, the family finds the mention of «a certain Gorrión who betrayed him and stole the treasure». It's a common surname; there's no way to confirm anything yet, but the suspicion lingers — especially for Julien, who already distrusts the neighbor (his sworn nemesis is the neighbor's parrot, so he keeps an eye on him out of habit).</p>
+    <p><strong>Step 2 — the confirmation (Level 05).</strong> Julien sneaks into the neighbor's house with his drone and finds an <strong>old family portrait</strong> that confirms the suspicion beyond doubt: a woman in «futuristic» clothing holding an indigenous sculpture in her hands — the same image as Lucía holding the replica of the chest in Level 03. That's when suspicion becomes certainty, and the first visible crack in the neighbor that the original GDD already pointed to.</p>
+  </div>
+
+  <ol class="flow wide">
+    <li><strong>Level 01 — The News.</strong> Lucía receives a formal letter from a notary: she has inherited a colonial mansion from a distant relative. Enclosed is a personal letter from that relative, warm and solemn, with a request that feels out of place: <em>«Cuando llegues a la casa, por favor limpia la fuente de las sirenas y saca todas esas ranas.»</em> (<em>«When you get to the house, please clean the Mermaid Fountain and get all those frogs out.»</em>) At the family table it sounds almost comical. Unbeknownst to anyone, it's the instruction that will unleash the whole adventure — and the only crack that relative allowed in 250 years of carefully kept family silence. <strong>Ends with</strong> leaving Canada.</li>
+    <li><strong>Level 02 — The Airport.</strong> They arrive in Cartagena; first contact with the language, the tourist guidebook, the NPCs and the «Do you speak English?». They meet the guide. <strong>Ends with</strong> the arrival in Cartagena. <em>Hinge: Cinematic #1, The Prologue.</em></li>
+    <li><strong>Level 03 — The Mansion.</strong> The Mermaid Fountain —baroque, carved around 1766 on Cogollo's orders, covered in algae and frogs— is striking from the entrance. Lucía remembers the letter's request and announces she's going to clean it: the butlers react with a surprise they can't quite hide, because that phrase is an <strong>inherited code</strong> — every guardian of the mansion was waiting, without fully knowing it, for a legitimate descendant to say it as a sign that the handover had come. The butler explains that his family «has always served in this house» — an echo of his ancestor having been Cogollo's trusted foreman; he knows, almost by reflex, that a certain corner must be looked after, without knowing what it holds. On the second floor they meet Leti and learn that the mansion was built by a distinguished ancestor on Lucía's side, who according to family legend also founded La Popa Convent — Étienne notes the convent has existed since 1607, before that ancestor could have been born, and the inconsistency hooks him into investigating. They find the journal: the treasure, the two keys, the four places, «a certain Gorrión» — first suspicion. Julien and Éliane fulfill the request and clean the fountain amid laughter. Lucía proposes the hotel-museum; during the renovation, Étienne spots an irregularity in a wall and they discover the <strong>secret room</strong> — inside, a replica of the chest, humanoid in shape and Muisca in style, that Cogollo had made from memory. Someone knocks at the door: it's <strong>the neighbor</strong>, bringing welcome food. When he sees Lucía holding the replica, something stirs in him — his family keeps an old portrait of a woman in «futuristic» clothing holding an indigenous sculpture, and the image matches exactly. He's also surprised to see the fountain clean. Lucía, not picking up on the tension, invites him to dinner that night. <strong>Ends with</strong> the journal and the secret room recovered, first contact with the neighbor. <em>Hinge: Cinematic #4, To Rescue the Emerald Chest.</em></li>
+    <li><strong>Level 04 — The Secret Room.</strong> In-depth exploration of Cogollo's study. The page with the four places and the X on San Felipe turns up. That same night comes the welcome dinner and with it the <strong>first theft of the journal</strong> — the siege painting, the detail on the frame, the vallenato party, the swapped contents. The neighbor, still not revealing anything about the portrait, gets excited about the secret room and offers to search together: the contrast in motives becomes clear —the family wants to donate, he wants it for himself—. Later that night, Étienne discovers the decoy full of Chinese takeout menus, and the butlers speak plainly: the two families have always been at odds, the neighbor had already tried to buy the mansion before Lucía inherited it, and he has been seen prowling the property. Searching the room, Étienne notices a statue out of place; when he puts it back, a «caverns entrance lobby» opens with the same marks as the journal. Julien says it out loud: <em>«El vecino no es un aficionado. Yo creo que quiere entrar aquí.»</em> (<em>«The neighbor isn't an amateur. I think he wants to get in here.»</em>) <strong>Ends with</strong> the reveal of the final destination —Fort San Felipe— and the blow that the real journal is gone. <em>Hinge: Cinematic #2, Gorrión's Betrayal.</em></li>
+    <li><strong>Level 05 — The Neighbor.</strong> In the caverns lobby, Cogollo left hints that there's a shipwreck with treasure under the fort. Before following those leads, the family needs the journal back. They split up: <strong>Julien</strong>, with his drone, stealthily checks the neighbor's house without going in himself, and finds the portrait that confirms neighbor = Gorrión. <strong>Étienne and Éliane</strong> thoroughly explore the caverns lobby. <strong>Lucía</strong> visits the places marked on the map, today tourist sites in the city. <strong>Ends with</strong> the journal recovered and the neighbor's identity confirmed with certainty. <em>No cinematic in this proposal.</em></li>
+    <li><strong>Level 06 — House of the Inquisition.</strong> Lucía, alone and at night —her «rupture» level—. An NPC mentions in passing the legend of the ghost that leaves the Inquisition and disappears toward the fort. Lucía finds the door with the journal's mark: the link between the mansion, the Inquisition and the tunnels is confirmed. <strong>Ends with</strong> the way into the tunnels opening. <em>Hinge: Cinematic #3, The Captain's Sacrifice.</em></li>
+    <li><strong>Level 07 — The Tunnels.</strong> Étienne and Éliane decipher the journal to make their way through, finding the traps documented by Cogollo and remains of the original crew. Mid-level, <strong>father and daughter get trapped</strong> after triggering a mechanism wrongly, and must solve it together. <strong>Ends with</strong> reaching Fort San Felipe. <em>Hinge: Cinematic #5, The Ship.</em></li>
+    <li><strong>Level 08 — The Convent (La Popa).</strong> Exploring La Popa Convent and descending the spiral staircase. Here, as environmental discoveries, the legend of la Sarnosa is fully explained and it's confirmed that the «distinguished ancestor» was a pirate. The old rail system Cogollo had his company build is restored. <strong>Ends with</strong> the transport route operational. <em>No cinematic in this proposal.</em></li>
+    <li><strong>Level 09 — The Castle (Fort).</strong> The neighbor and his henchmen —now with the advantage of the technical notebook— race toward the ship knowing where it is. Julien has to get ahead of them. <strong>Ends with</strong> Julien stopping the neighbor just before he boards. <em>Hinge: Cinematic #6, The Emerald Chest.</em></li>
+    <li><strong>Level 10 — The Ship.</strong> The whole family converges — Lucía from the stern, Julien with the neighbor already subdued, Étienne and Éliane through the mansion's tunnel. Together they solve the two-key riddle —Cogollo's key, inherited through the mansion, and Gorrión's, in the neighbor's hands— together for the first time in almost 300 years. They find the Emerald Chest. The final thread is revealed: the vision Gorrión had on the night of the sinking was of <strong>Lucía</strong> — the final jolt for the player. <strong>Ends with</strong> the climax: the two timelines end in the same place.</li>
+  </ol>
+
+  <h3>What the player knows, and when</h3>
+  <div class="wrap stack">
+    <p>The family reconstructs Cogollo's story by deciphering his journal and his technical notebook as they visit the same places he did. Since the design team already knows his full chronology, we can decide precisely which fragment is delivered in each level and which is deliberately held back — exploration becomes a real investigation, with clues the player can misread before seeing the full picture.</p>
+  </div>
+  <div class="tbl-scroll wide">
+    <table>
+      <thead><tr><th>Level</th><th>Revealed</th><th>Held back for later</th></tr></thead>
+      <tbody>
+        <tr><td class="mono">01–02</td><td>The letter and its strange request, treated as a comic anecdote. Cinematic #1 names Gorrión, but the player can't connect him to anyone in the present.</td><td>That the fountain request is literally the access key to the secret room.</td></tr>
+        <tr><td class="mono">03</td><td>The journal: treasure, two keys, four places, «a certain Gorrión». The replica of the chest. The neighbor privately makes a connection the player can't make yet.</td><td>That the «distinguished ancestor» was the Captain himself. The butlers. La Sarnosa. Why the neighbor goes so quiet.</td></tr>
+        <tr><td class="mono">04</td><td>The four places and the X on San Felipe. The siege painting with the carved detail. That the two families are at odds. That the real journal was stolen. Julien voices his suspicion out loud.</td><td>That the frame detail is the same mark that will reappear later.</td></tr>
+        <tr><td class="mono">05</td><td>The neighbor's family portrait, which the family recognizes as the same image of Lucía holding the replica. The technical notebook exists and the neighbor already has it.</td><td>That the woman in the portrait is literally Lucía and that the vision is real.</td></tr>
+        <tr><td class="mono">06</td><td>The journal's mark at the House of the Inquisition — the tunnel network is real. La Sarnosa is mentioned, still unexplained.</td><td>That Cogollo himself fed the legend. That the network also runs through La Popa.</td></tr>
+        <tr><td class="mono">07</td><td>The documented traps, physical evidence of the loot and of years of the original crew living there.</td><td>That Cogollo made a second attempt to get in, and that it failed.</td></tr>
+        <tr><td class="mono">08</td><td>Cogollo's first failed attempt from La Popa; the full explanation of la Sarnosa as his tactic.</td><td>Cogollo's final fate — it's not yet known that he gave up and started a family.</td></tr>
+        <tr><td class="mono">09</td><td>The neighbor's advantage from the technical notebook becomes obvious during the chase.</td><td>Lucía's vision remains unrevealed.</td></tr>
+        <tr><td class="mono">10</td><td>Full reveal: the two keys come together, and the vision from the night of the sinking was Lucía. Cogollo never saw the chest again; he gave up and founded the line that leads to her.</td><td>Nothing — it's the ending.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note note--src">
+    <h4>Practical use</h4>
+    <p>This table is also a concrete guide for distributing the content of the journals/notebooks as game items: each «deciphered entry» should match one row of this table, never getting ahead of information from later levels.</p>
+  </div>
+
+  <div class="note note--open">
+    <h4>Open items</h4>
+    <ul class="plain">
+      <li>Name and exact relationship of the mansion's last owner —who writes the letter to Lucía in Level 01— and why she never looked into the fountain request. We know the neighbor tried to buy the mansion from her and that she refused; the why is still missing.</li>
+      <li>Exact dialogue/scene in Level 05 where Julien finds the proof that confirms neighbor = Gorrión.</li>
+      <li>Whether the final reveal in Level 10 is written in the neighbor's technical notebook, or is an oral legend he tells himself under pressure.</li>
+      <li>Name and lines for the tour guide and the taxi driver in Level 02.</li>
+      <li>Scene of Lucía hearing the ghost legend — a specific NPC, or a discovery in a document?</li>
+      <li>Whether the technical notebook should have a visible physical presence in some cinematic, or remain purely a gameplay item.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ 08 THE TWO TIMELINES ============ -->
+<section id="tramas">
+  <div class="sec__head"><span class="sec__num">08</span><h2>The two timelines</h2><span class="chip chip--wip">Draft</span></div>
+  <div class="wrap stack">
+    <p class="lede">The game tells two stories in parallel. The <strong>present-day timeline</strong> —the Tremblays exploring Cartagena— advances through the <a href="#niveles">ten</a> playable levels. The <strong>past timeline</strong> —Gorrión's betrayal and the long return of <strong>Rodrigo Cogollo</strong>, the Captain— advances through animated-comic cinematics placed at the transitions between levels.</p>
+    <p>The two timelines converge on the ship: what the Captain hid is exactly what the family finds, and the present-day antagonist chases the same thing as the traitor of the past.</p>
+  </div>
+
+  <h3>The Emerald Chest — what it is and what it does</h3>
+  <div class="wrap stack">
+    <p>Crafted by the <strong>Muisca</strong> to hold the tears of <strong>Fura</strong> — the emeralds born from her weeping in the myth of Fura and Tena: the god Are makes them immortal as long as they stay faithful; Fura breaks that fidelity, both lose eternal youth, Tena dies, and from Fura's tears the emeralds of Muzo and Chivor are born.</p>
+    <ul class="plain">
+      <li><strong>The power.</strong> Whoever owns the chest gains the same gift Fura and Tena had before the betrayal in the myth: eternal youth, immortality.</li>
+      <li><strong>The curse.</strong> The chest carries the same condition that destroyed Fura and Tena: <strong>betrayal always comes</strong>. No one can keep it in peace — owning it guarantees that someone close to its owner will end up betraying them, breaking the chain of ownership before the power can be enjoyed. It's the mythic explanation for why there are no immortal humans in the game's world.</li>
+      <li><strong>A narrative function, not a game mechanic.</strong> Exactly how the power activates —just by owning it, by opening it, whether literal or symbolic— doesn't matter and is deliberately kept off screen. What matters is its story weight: the chest defines why the Captain, Gorrión and the present-day neighbor do what they do, and it's the vehicle for the player to discover, alongside the Tremblays, the myth of Fura and Tena and Muisca culture — consistent with the game's educational pillar: language immersion, now also mythological and cultural immersion.</li>
+      <li><strong>The stone's physical origin, deliberately off screen.</strong> How the emerald traveled from the Muisca mines of the interior to Cogollo's crew is neither told nor relevant. The story the player witnesses starts on the day of the failed siege, not before — a design decision, not a gap to fill.</li>
+      <li><strong>Magical ambiguity.</strong> The same principle as the whole franchise applies —see <a href="#personajes">the rule of Julien's drone</a>—: the game neither confirms nor denies whether the curse is literally supernatural or whether it's the psychological weight of immortality that always corrupts someone close. Étienne would hold the rational reading; Éliane, the magical one.</li>
+    </ul>
+    <div class="note note--src">
+      <h4>Who the Captain and his crew are</h4>
+      <p>They are not heroes: they are thieves and plunderers, like many in the colonial era. The Captain has a relative code of honor, but chasing the chest is ultimately a selfish act — this is never spelled out on screen, as it doesn't fit the E/PEGI 7 tone, but it informs how each of his lines should sound. Getting the chest must have cost real violence, also never shown.</p>
+    </div>
+  </div>
+
+  <h3>Structure rule: the cinematic as a hinge</h3>
+  <div class="wrap stack">
+    <p>Each level ends with a <strong>plot twist</strong> and a clear ending in the present. Immediately afterward the <strong>past-timeline cinematic</strong> plays — but it doesn't retell what just happened: it <strong>mirrors the situation of the level that's about to begin</strong>. It works as a hinge: it closes one present-day level and opens the next with its reflection in the past.</p>
+    <div class="loop wide" style="margin-top:18px">
+      <div class="loop__step"><b>Close</b>Plot twist — end of level N (present)</div><span class="loop__arw">→</span>
+      <div class="loop__step" style="border-color:var(--lat)"><b>Hinge</b>Past cinematic — foreshadows level N+1</div><span class="loop__arw">→</span>
+      <div class="loop__step"><b>Open</b>Start of level N+1 (present)</div>
+    </div>
+  </div>
+
+  <h3>Proposed mapping</h3>
+  <div class="wrap stack">
+    <p>10 levels leave up to 9 internal transitions, plus the game's opening — 10 possible hinge positions. There are <strong>6 cinematics</strong> written, so not every transition gets one: they were placed where the thematic parallel is strongest, following the rule above (the cinematic foreshadows the next level, it doesn't summarize the one that's ending). It's a <strong>proposal</strong> to be validated.</p>
+  </div>
+  <div class="tbl-scroll wide">
+    <table>
+      <thead><tr><th>Hinge</th><th>Past cinematic</th><th>Foreshadows</th><th>Thematic parallel</th></tr></thead>
+      <tbody>
+        <tr><td class="mono">Opening</td><td><strong>#1 The Prologue</strong></td><td>Level 01 · The News</td><td>Sets up the conflict and the chest before the family knows they exist.</td></tr>
+        <tr><td class="mono">After 03</td><td><strong>#4 To Rescue the Chest</strong></td><td>Level 04 · The Secret Room</td><td>The Captain secretly rebuilding the mansion foreshadows the hidden room the family discovers in it.</td></tr>
+        <tr><td class="mono">After 04</td><td><strong>#2 Gorrión's Betrayal</strong></td><td>Level 05 · The Neighbor</td><td>The betrayal by someone of utmost trust (the Captain's second-in-command) prefigures the betrayal by someone close in the present (the neighbor).</td></tr>
+        <tr><td class="mono">After 05</td><td><strong>#3 The Captain's Sacrifice</strong></td><td>Level 06 · House of the Inquisition</td><td>The mom faces a dangerous place alone, just as the Captain sacrificed himself alone to stop Gorrión.</td></tr>
+        <tr><td class="mono">After 07</td><td><strong>#5 The Ship</strong></td><td>Level 08 · The Convent (La Popa)</td><td>After years of effort, Cogollo gets as close as he ever will to the original system — and discovers that without the second key there's no way in. It foreshadows a descent that won't be easy for the family either.</td></tr>
+        <tr><td class="mono">After 09</td><td><strong>#6 The Emerald Chest</strong></td><td>Level 10 · The Ship</td><td>Cogollo gives up, documents everything, marries and founds the line that leads to Lucía; generations later, the family brings together the two keys he could never unite. A direct close of both timelines.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note note--open">
+    <h4>To confirm</h4>
+    <p>Transitions 02→03, 06→07 and 08→09 have no past-timeline cinematic in this proposal —purely present-day progress—. Confirm whether that's right or whether the 6 pieces should be spread out better, and whether the game opens with Cinematic #1 before Level 01 or after the tutorial (Levels 01–02).</p>
+  </div>
+
+  <h3>The diegetic bridge</h3>
+  <div class="wrap stack">
+    <p>The <strong>journal</strong> is the vehicle that holds the parallel together. It's already written into the game: it appears in Level 03 in the mansion's library, is lost to the neighbor and recovered in Level 05, and is the central deciphering tool in the Level 07 tunnels. The proposal is to formalize that <em>each deciphered clue in the journal unlocks a fragment of the past timeline</em>, so that language progress, present-day story progress and the past's revelation become one single movement.</p>
+  </div>
+
+  <h3>The two-key system</h3>
+  <div class="wrap stack">
+    <p>So that neither of them —not even Cogollo himself— could enter the vault where they kept the loot alone, the crew designed a mechanism that requires <strong>both keys turned together, at the same time</strong>. A single key, by design, opens nothing. On the day of the siege, Cogollo and Gorrión open the vault together to leave the loaded ship ready to sail — it's the last time the two keys are together for almost three hundred years.</p>
+    <p>After the betrayal, the lock becomes threefold: <strong>(a)</strong> the two keys —each in the hands of a different crew— are never together again; <strong>(b)</strong> the exit to the sea has collapsed; <strong>(c)</strong> the vault itself was sealed by the cave-in. Neither Gorrión nor Cogollo can ever get back in on their own. The two-key riddle in <a href="#niveles">Level 10</a> isn't just a puzzle: it's <strong>the first time in almost 300 years that the two halves of the same lock come together again</strong>, just as their original owners designed it — to happen only through cooperation, never alone.</p>
+  </div>
+
+  <h3>The convergence of the antagonists</h3>
+  <div class="wrap stack">
+    <p>The neighbor's surname is <strong>Gorrión</strong>. The journal the family finds mentions «a certain Gorrión who betrayed him and stole his treasure», and the family realizes that Gorrión is the neighbor's surname — the reveal lands in one blow, reading the journal itself. The neighbor descends directly from <strong>José Gorrión</strong>, the Captain's second-in-command. No intermediate relative is needed: the betrayal is inherited in a direct line, and with it, <strong>one of the two keys</strong>.</p>
+    <p>Gorrión didn't die that night —see <a href="#cinematicas">Cinematic #2</a>—; instead he remained visible to Cartagena society and had to keep up a normal public life while, in private, he wasted years trying in vain to get back into the vault. He died young, never crossing paths with Cogollo again. The story of the treasure and its key was passed down from generation to generation within his family — that inherited secret is what, over time, made the Gorriones an important and wealthy family, all the way down to today's neighbor.</p>
+    <p>The <strong>mestizo</strong> character, present in earlier versions of Cinematics #5 and #6, has been <strong>removed</strong>: he no longer serves a narrative purpose. Cogollo's defeat doesn't come from a second betrayal, but from the physical impossibility of the threefold lock — he never knew that Gorrión was still alive, with his key intact, just a few blocks away.</p>
+    <div class="note note--src">
+      <h4>How the family finds out</h4>
+      <p>According to the beat sheet: they read the mention of Gorrión and the stolen treasure in the journal, and <strong>right then</strong> connect the surname to the neighbor. It's a reading twist, not a field investigation — it happens in the library or the secret room itself, at the very moment the journal is deciphered. The exact level where this reading happens should be decided so it can be fixed in the matching level sheet.</p>
+    </div>
+  </div>
+
+  <h3>The vision — why Gorrión sees it, not Cogollo</h3>
+  <div class="wrap stack">
+    <p>It's <strong>Gorrión</strong> who sees the vision of Lucía, not Cogollo — and not at the ending, but at the very instant the chest sinks, in <a href="#cinematicas">Cinematic #2</a>. Cogollo never gets close enough to the chest again to have a vision of his own: the threefold lock keeps him from it forever.</p>
+    <p>This serves three narrative purposes at once: it gives the player an early, strange clue —a woman «from the future» in an 18th-century scene— that motivates without revealing its meaning yet; it reinforces the reputation as a «madman» that Gorrión carries for the rest of his life, because he saw something no one in his time could process; and it makes the final reveal —that this woman is Lucía, descendant of <strong>Cogollo</strong>, not of Gorrión— hit harder, because the visual trail first pointed to the wrong side.</p>
+  </div>
+</section>
+
+<!-- ============ 09 CHARACTERS ============ -->
+<section id="personajes">
+  <div class="sec__head"><span class="sec__num">09</span><h2>Characters</h2><span class="chip chip--wip">Draft</span></div>
+
+  <h3>The Tremblay family</h3>
+  <div class="wrap stack">
+    <p>Names and personalities consolidated from the names document and the family's three stories —<em>Halloween</em>, <em>Christmas</em> and <em>The Easter Bunny</em>—, where they already appear in action. Each story portrays a different member: Éliane in Halloween and Easter, Julien in Christmas, Étienne in Easter.</p>
+  </div>
+  <div class="cast" id="cast-familia">
+    <div class="card card--clickable" data-slug="etienne" data-img="images/personajes/etienne.webp" tabindex="0" role="button" aria-haspopup="dialog">
+      <h4>Étienne Tremblay · Dad</h4><span class="card__role">Playable · Level 07</span>
+      <p><strong>University history professor</strong> and author — with all his credentials in order. What sets him apart isn't his training but <strong>where he looks</strong>: he cares more about the small note in the margin than the bulk of the historical text. That's where he finds what nobody else is looking for.</p>
+      <p><strong>He likes the odd and doesn't hesitate to investigate myth.</strong> His love of pirates comes precisely from the fact that those stories always arrive behind a mythical veil, where the real and the magical tell the story together. He doesn't chase legends out of credulity: he chases them because he knows a myth hides a fact inside. That puts him at the exact center of the Emerald Chest mystery.</p>
+      <p><strong>A rationalist, not a skeptic.</strong> Faced with the impossible he always finds a physical explanation —«it must be the pressure»— and gets excited about the intellectual discovery, not about magic. The tension with his daughter drives the duo: <em>he believes there's a fact behind the myth; she's willing to believe in the myth itself</em>. He gets so absorbed in his maps that he misses what's happening right in front of him, and it's Éliane who sees it. Affectionate and never condescending with her: «I love your imagination».</p>
+      <p><strong>Visual signature:</strong> his frayed explorer's hat, which he puts on when he sets up his little research camp. More Canadian than a moose; he loves the calm and safety of his country.</p>
+      <span class="card__hint">View full profile →</span>
+    </div>
+    <div class="card card--clickable" data-slug="eliane" data-img="images/personajes/eliane.webp" tabindex="0" role="button" aria-haspopup="dialog">
+      <h4>Éliane Tremblay · Daughter, 16</h4><span class="card__role">Playable · Level 07</span>
+      <p><strong>The observer.</strong> Her great strength is noticing the patterns her father misses: that the guardian rabbits are watching, that they move in coordination, that the color of the flowers they carry decides which entrance they go to. She reasons by a different path than he does: «an important entrance wouldn't show itself easily, it would be hidden» — and she searches in the least obvious place.</p>
+      <p><strong>Willing to believe.</strong> She loves afternoons in her father's study: the smell of old paper, his voice narrating adventures. If he can believe in impossible treasures, she can believe in magic rabbits, at least for a while.</p>
+      <p><strong>Protective.</strong> Wild at heart, a lover of animals, camping and survival; she inherited her love of animals from her grandmother, camps out in her backyard and rescues injured animals. She's the one who decides that a secret like this is kept to protect those who live in it, not out of greed.</p>
+      <p><strong>Brave and resourceful under pressure.</strong> In the Halloween story she accepts a dare to prove her courage and ends up falling into the basement of a house that turns out to be a witch's home. Instead of fleeing blindly: she uses her phone's flashlight, and when the battery dies she lights a candle and with it an old lantern; she figures out what the witch is looking for and leaves the hat and broom in plain sight so she'll leave; and she quiets the cat by tossing it a piece of jerky she had in her pocket — the kind of thing only someone used to camping carries around.</p>
+      <p><strong>Visual signature:</strong> a headband with ears and flowers in her hair.</p>
+      <p><strong>Continuity note:</strong> Éliane is the protagonist of the Halloween story, which is the one already implemented as a playable story in <em>Tremblay AR</em>. The two projects share the character.</p>
+      <span class="card__hint">View full profile →</span>
+    </div>
+    <div class="card card--clickable" data-slug="julien" data-img="images/personajes/julien.webp" tabindex="0" role="button" aria-haspopup="dialog">
+      <h4>Julien Tremblay · Son, 12</h4><span class="card__role">Playable · Levels 03, 05, 09</span>
+      <p><strong>Inventor with a messy room.</strong> He has always loved technology; he spends hours in his magnificent makeshift workshop assembling curious gadgets. His method: a drone, little cameras taken without permission from his dad's things, <strong>lots of duct tape</strong> and some paint for decoration. He also makes «super futuristic» cardboard swords with LEDs pulled from broken toys.</p>
+      <p><strong>Tenacious to the point of obsession.</strong> When he sets himself a mission —finding out who's eating the turtle cookies— he keeps watch all day until he falls asleep in front of the screen. A ritual countdown before every launch: «3, 2, 1… ignition».</p>
+      <p><strong>Soft on the inside.</strong> He puts the turtle-shaped cookies in a separate jar to save them, because he finds them adorable. He prefers the modern to the traditional, but learns to value handmade things. His older sister teases him relentlessly and he plays along.</p>
+      <p><strong>His drone.</strong> It's his constant companion and his tool in all his levels. It's shaped like a turtle, has a camera, and is held together with lots of tape. Julien treats it as if it were conscious — <em>and it seems to be</em>. The game never clarifies whether it's just his imagination or whether the drone really is, and <strong>it will never explain it</strong>.</p>
+      <p><strong>Note:</strong> his sworn nemesis is <em>the neighbor's parrot</em>, with whom he's already had trouble.</p>
+      <span class="card__hint">View full profile →</span>
+    </div>
+    <div class="card card--clickable" data-slug="lucia" data-img="images/personajes/lucia.webp" tabindex="0" role="button" aria-haspopup="dialog">
+      <h4>Lucía Gagnon · Mom</h4><span class="card__role">Playable · Level 06</span>
+      <p><strong>The character who changes the most.</strong> Her comfortable life in Canada was stifling her, and that's where her fast-paced, impulsive personality comes from: energy with no outlet, a leader with no territory. When the chest adventure unfolds, Lucía clicks into place —she breaks out of her shell, feels free and takes the lead of her family—. It's not that she learns to lead: it's that she's finally somewhere her way of being is useful.</p>
+      <p><strong>A born leader</strong>, she finds it easy to talk to people. Her grandmother is Colombian; her mother was born in Canada, just like her. She knows very little Spanish — the irony that sustains her arc: what she's going to recover isn't just a chest, it's a language and a lineage that faded away along the way.</p>
+      <p><strong>She's the reason the family is in the story.</strong> The Colombian blood —and the link to the Captain— enter the Tremblays through her side. Without Lucía there's no inheritance, no mansion, no chest.</p>
+      <span class="card__hint">View full profile →</span>
+    </div>
+  </div>
+
+  <div class="note">
+    <h4>Lucía's arc — the rebirth</h4>
+    <p>Of the four, she goes through the biggest transformation; the others change scenery, she changes her life. Her presence across the levels should be designed around this curve:</p>
+  </div>
+  <div class="tbl-scroll wide">
+    <table>
+      <thead><tr><th>Phase</th><th>State</th><th>Where it shows</th></tr></thead>
+      <tbody>
+        <tr><td><strong>The shell</strong></td><td>Stifling Canadian comfort. Impulsive, fast-paced, talking to everyone without that energy leading anywhere.</td><td>Levels 01–02 · Canada and the airport</td></tr>
+        <tr><td><strong>The crack</strong></td><td>Arriving in Cartagena and recognizing something she never lived. The city says her name right; the language doesn't respond to her yet.</td><td>Level 03 · The Mansion</td></tr>
+        <tr><td><strong>The rupture</strong></td><td>Her solo level. She goes alone, at night, into the House of the Inquisition, without her family and without a safety net. It's the point where she stops being the mom who tags along and becomes the one who leads the way.</td><td>Level 06 · House of the Inquisition</td></tr>
+        <tr><td><strong>Free</strong></td><td>She leads. The family reorganizes around her for the final stretch.</td><td>Levels 09–10 · Fort and ship</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note note--src">
+    <h4>Why her name doesn't rhyme with the others — and why that makes her stronger</h4>
+    <p>The three Tremblays share the same Francophone cadence: <strong>Étienne</strong>, <strong>Éliane</strong>, <strong>Julien</strong>. <strong>Lucía</strong> doesn't rhyme with them, and that dissonance is deliberate: in Canada it marked her as the one who never quite fit in, but on arriving in Cartagena it flips at once. Her name is the only one the city pronounces effortlessly. The others arrive as foreigners; she arrives home.</p>
+    <p>In other words: she's not the odd one out in the family, she's the only one who isn't a stranger. The whole game is about learning Spanish — and she's the one who already sounds Spanish from the title onward.</p>
+  </div>
+
+  <div class="note">
+    <h4>Julien's drone — origin and the ambiguity rule</h4>
+    <p><strong>Where it comes from.</strong> The Christmas story is the drone's origin story. Julien builds a first homemade drone —cameras stolen from his dad, lots of tape— to watch the cookie jar; with it he accidentally injures an elf, ends up impersonating him, travels to Santa's workshop and there designs the drone he really wanted: <strong>turtle</strong>-shaped, with a great camera, held together with lots of tape, and <em>controlled by imagination</em>. He wakes up convinced it was a dream… and the drone is under the tree. His father looks at it and says it seems broken, that they should go exchange it. Julien answers: <em>«No, Dad, it's perfect just the way it is.»</em></p>
+    <p><strong>The rule.</strong> That's where the ambiguity that governs this character and the whole family is set: what's a defective gadget to the dad is, for Julien, the drone he himself designed at the North Pole. Julien treats it as if it were conscious and the drone behaves as if it were. <strong>The game doesn't clarify whether it's his imagination or whether the drone is really alive, and must never explain it.</strong> Not a single line of dialogue confirming it, nor one denying it.</p>
+  </div>
+  <div class="note note--src">
+    <h4>A principle of the whole franchise</h4>
+    <p>In all three stories —Halloween, Christmas and Easter— magic blends with reality without anyone taking note. The witch could be an eccentric old woman; the trip to the North Pole could be a dream; the coordinated rabbits could just be rabbits. There's always a rational reading available and a magical one, and the story refuses to choose.</p>
+    <p>That's the same engine as the Emerald Chest: the green glow, the vision, the chest that waits for centuries. <strong>Étienne embodies the rational reading, Éliane the magical one, Julien lives inside the ambiguity without needing to resolve it.</strong> The game must sustain both readings to the end rather than close one off.</p>
+  </div>
+
+  <div class="note note--src">
+    <h4>The surname: Gagnon, and why it works</h4>
+    <p><strong>Lucía Gagnon</strong> — a French-Canadian surname, from her father's side. Her Colombian roots come through her mother, daughter of the Colombian grandmother, so <strong>it doesn't travel in the surname</strong>: it's an inheritance her papers don't give away.</p>
+    <p>That strengthens the arc instead of weakening it. Lucía arrives in Cartagena with nothing external to vouch for her —a French surname, a Canadian passport, halting Spanish— and yet she's the legitimate heir to the chest. Her belonging isn't written in any document: she has to <em>discover</em> it, and the whole game is that discovery. Her first name gives her away; her surname disguises her.</p>
+  </div>
+  <div class="note note--open">
+    <h4>Naming decisions</h4>
+    <p><strong>Decided:</strong> <strong>Étienne</strong>, <strong>Éliane</strong> and <strong>Julien</strong> Tremblay. Étienne and Éliane already appeared by name in <em>The Easter Bunny</em>; the son's name was chosen from the two options in the names document — «very common in Quebec, sounds current but traditional».</p>
+    <div style="border-left:2px solid var(--lat);padding-left:12px;margin-top:10px">
+      <p style="font-size:13.4px"><strong>Adjustment needed in the Christmas story.</strong> That story calls the boy <strong>Tommy</strong> from start to finish —both in the narration and in Santa's and the elf's dialogue—. With Julien as the canonical name, the story text needs updating so it doesn't contradict the GDD. Watch out for the wordplay too: Santa calls him «Mitof» the whole time, believing he's the elf, and the joke depends on the reader knowing it's actually the boy.</p>
+    </div>
+    <p>The mom is <strong>Lucía Gagnon</strong> —«works perfectly in French and English»—, with the alternative <em>Isabela</em> discarded. <em>Gagnon</em> is her maiden name; she becomes Mrs. Tremblay by marriage. With this, <strong>all four family names are settled</strong>.</p>
+    <p><strong>Resolved:</strong> what looked like a contradiction between the GDD —Étienne «teaching world history at the university and writing books»— and <em>The Easter Bunny</em> —«not one of those who walk official archives or sign academic papers»— isn't one. <strong>He is a university history professor.</strong> The line in the story doesn't deny his position: it describes his taste for the odd and his willingness to investigate myth. «The margin» means he cares more about the small note in the margin than the bulk of the historical text.</p>
+  </div>
+
+  <h3>Allies</h3>
+  <div class="cast">
+    <div class="card">
+      <h4>Leti, the parrot</h4><span class="card__role">Wildcard · from Level 03</span>
+      <p>A tour guide's sidekick: she always goes unnoticed, scouts for customers and passes information so the guide can approach them and tell them his stories. She draws in tourists speaking very basic Spanish, but she actually speaks it well. In the game she works as a wildcard: she gives hints and unlocks things when the player needs it.</p>
+    </div>
+  </div>
+
+  <h3>The past — before the Tremblays</h3>
+  <div class="wrap stack">
+    <p>They are not heroes: they are colonial-era thieves and plunderers. Chasing the chest is, ultimately, a selfish act for both of them — that's never said on screen, it doesn't fit the E/PEGI 7 tone, but it informs how each of their lines should sound.</p>
+  </div>
+  <div class="cast">
+    <div class="card">
+      <h4>Rodrigo Cogollo — the Captain</h4><span class="card__role">Past</span>
+      <p><strong>A privateer captain</strong> in the service of the Spanish Crown — not a uniformed officer, but holder of a royal letter of marque that lets him run his own ship, lead his own crew and dress as he pleases. Hence his «pirate» look without contradicting that he serves Spain. His official role: escorting shipments of gold and precious stones from the interior to Cartagena, and defending the coast when the Crown requires it.</p>
+      <p><strong>A double life.</strong> While carrying out his official duties, he has spent years secretly amassing a hoard of his own, hidden in a chain of caverns under Fort San Felipe —cavities left over from the fort's own construction—. The plan: escape Cartagena with that hoard on a ship of his own, loaded and ready to sail. The surname <strong>Cogollo</strong> is real, present in Cartagena today through mestizaje — unlike «Gorrión», which is a deliberate nod.</p>
+      <p><strong>After the siege</strong> he lets himself be presumed dead instead of revealing he's alive, and returns years later under the identity of a wealthy outsider. He buys the mansion —close to the fort, strategic— and founds his own construction company to reopen paths to the vault, funding the <strong>House of the Inquisition</strong> and <strong>La Popa Convent</strong> as a cover to obtain labor and technical access. He coordinates everything from a <strong>secret study beneath the Mermaid Fountain</strong>, in the mansion's courtyard, where he documents his life, the chest, the tunnels and the traps his own crew installed years before.</p>
+      <p>He spends years hunting for Gorrión's key, searching shipwrecks, bodies and documents — not knowing that Gorrión survived, lived his public life in Cartagena, and that his key remained intact in his family's hands all that time. He searches the sea floor for something that was a few blocks away. <strong>He never manages to get back</strong> into the vault: the threefold lock is insurmountable for a single man without the second key. He gives up, marries, and founds the family line that, generations later, leads to <strong>Lucía</strong>.</p>
+    </div>
+    <div class="card">
+      <h4>José Gorrión</h4><span class="card__role">Past</span>
+      <p><strong>Loyal friend and second-in-command</strong> to Cogollo — «Gorrión» (Spanish for «sparrow») is a deliberate nod to «Jack Sparrow». It isn't ordinary greed for gold that pushes him to betray him: it's specifically the appearance of the Emerald Chest and its promise of immortality that breaks the crew's balance.</p>
+      <p>He survives the cave-in —his own men drag him out by force when he nearly dies trying to save the chest— but remains visible to Cartagena society, so he has to keep up a normal public life while, in private, he wastes years trying in vain to get back into the vault. He's the one who has <strong>the vision of Lucía</strong> in the chest's final glow —see <a href="#cinematicas">Cinematic #2</a>—, something so strange for an 18th-century man that it feeds his reputation as a «madman» after the siege. <strong>He dies young</strong>, never crossing paths with Cogollo again. The secret of the treasure and his key pass from generation to generation in his family, making it prominent and wealthy — all the way down to today's <strong>neighbor</strong>.</p>
+    </div>
+  </div>
+
+  <h3>Antagonists — the present</h3>
+  <div class="cast">
+    <div class="card card--anta">
+      <h4>The neighbor — Gorrión</h4><span class="card__role">Present</span>
+      <p>He bought the neighboring property because the story of the emerald chest and its connection to the house the Tremblays inherit had always been part of his family. His surname is <strong>Gorrión</strong> — he descends from José Gorrión, and with that surname he also inherits <strong>one of the two keys</strong> to the chest and an old family portrait of a woman in «futuristic» clothing holding an indigenous sculpture, always a source of intrigue in his home.</p>
+      <p>He has spent years searching for the treasure on his own and already has his key before the Tremblays arrive. When he sees Lucía holding the replica of the chest Cogollo had made —Level 03—, the image matches his family's portrait exactly, and something stirs inside him: that's where his real interest is born, though he keeps it to himself. At first he seems willing to help —he shares clues of his own at the welcome dinner—, but when he realizes the Tremblays want to donate the treasure —he wants it for himself— he competes in secret through <strong>two separate thefts</strong>: first he swaps the journal for a decoy of Chinese takeout menus during the dinner itself, taking advantage of a distraction; then, investigating the secret room on his own, he takes Cogollo's <strong>technical notebook</strong> —documented maps and traps—, which gives him a real edge in the tunnels.</p>
+      <p>The family confirms who he really is in two steps: first the suspicion, reading the mention of «a certain Gorrión» in the journal (Level 03/04); then the certainty, when Julien finds the family portrait in his house (Level 05) and recognizes it as the same image of Lucía with the replica.</p>
+    </div>
+  </div>
+
+  <h3>Supporting cast</h3>
+  <div class="npc-list">
+    <span class="npc">Butler</span><span class="npc">Butler's wife</span><span class="npc">Neighbor's bodyguard</span>
+    <span class="npc">Taxi driver</span><span class="npc">Tour guide</span><span class="npc">Nun</span><span class="npc">2 monks</span>
+    <span class="npc">Pirate (mom's family)</span><span class="npc">2 foreign tourists</span><span class="npc">5 generic people</span>
+  </div>
+  <div class="note note--src" style="max-width:var(--measure)">
+    <h4>The butler — descendant of Cogollo's foreman</h4>
+    <p>His family «has always served in this house» — an echo of his ancestor having been Rodrigo Cogollo's trusted foreman. He knows, almost by inherited reflex, that a certain corner of the mansion must be looked after —the Mermaid Fountain—, without knowing what it really holds: only Cogollo's direct line of descendants, down to the last owner who writes the letter to Lucía, knew the full truth. He's the one who, with his wife, recognizes the fountain request as a <strong>code passed down from generation to generation</strong> when Lucía says it without knowing — the sign that the legitimate handover had come. He's also the one who, at the welcome dinner, steps in to deflect the neighbor's questions, and who asks for the journal back as he leaves, not knowing it has already been emptied.</p>
+  </div>
+  <div class="note note--open" style="max-width:var(--measure)">
+    <h4>Open items</h4>
+    <p><strong>Resolved:</strong> the Captain's name is <strong>Rodrigo Cogollo</strong>. The identity of «Mrs. Tremblay» —now Gorrión's vision, not the Captain's, in Cinematic #2— is still <strong>Lucía</strong>: the bloodline enters the Tremblays through her, and she is his direct descendant. The letter no longer appears inside the chest —see <a href="#cinematicas">Cinematics</a>—; instead it's part of what Cogollo documented in his secret study under the Mermaid Fountain, and reaches the family as part of the journal they've been reading since Level 03.</p>
+    <p>Still to decide: at exactly which level the player learns that the woman in the vision is Lucía —probably at the climax, Level 10—, and under what name or false identity Cogollo presents himself when he buys the mansion.</p>
+    <p>The supporting cast's names are still undefined, starting with the <strong>butler's wife</strong>, who now carries weight of her own as the one who commissions the banquet in <a href="#niveles">Level 03</a>.</p>
+  </div>
+</section>
+
+<!-- ============ 10 CINEMATICS ============ -->
+<section id="cinematicas">
+  <div class="sec__head"><span class="sec__num">10</span><h2>Cinematics</h2><span class="chip chip--ok">Complete</span></div>
+  <div class="wrap stack">
+    <p>Six pieces in <strong>animated comic style with Spanish audio</strong>, which together tell the past timeline from start to finish. Target length ~1:00 to ~1:10 each. Dialogue lines are kept in the original Spanish, since that's how they're voiced in the game, with an English translation below each one.</p>
+  </div>
+
+  <!-- C1 -->
+  <article class="cine wide">
+    <div class="cine__head">
+      <span class="cine__no">Cinematic 01</span>
+      <h3>The Prologue</h3>
+      <p class="cine__obj">Establish the historical context and the urgency of the conflict. Introduce José Gorrión as an antagonist and hint at the existence of a magical power in the chest.</p>
+      <div class="cine__mood"><span>Historic battle</span><span>Mystery</span><span>Magic</span><span>Tension and surprise</span></div>
+    </div>
+    <div class="note note--src" style="margin:0 20px 18px">
+      <h4>Historical anchor</h4>
+      <p>The siege is the <strong>English siege of Cartagena in 1741</strong> (the Battle of Cartagena de Indias, Vernon against Blas de Lezo) — a real historical event, not fiction. It's the kind of «note in the margin of history» that fascinates Étienne, and it gives the player's discovery a genuine educational anchor.</p>
+    </div>
+    <ul class="beats">
+      <li class="beat"><div class="beat__t">0:00–0:10</div><div class="beat__b">
+        <h4>Siege of the fort</h4>
+        <p>English siege of Fort San Felipe in Cartagena. Animated chaos in comic panels: explosions, fire, the English fleet bombarding the coast.</p>
+        <p class="audio-note">Audio — battle sounds, cannons, epic background music.</p></div></li>
+      <li class="beat"><div class="beat__t">0:10–0:25</div><div class="beat__b">
+        <h4>The captain speaks</h4>
+        <p>In the middle of the chaos, the captain —Rodrigo Cogollo— orders the chest to be secured. Close-up of his worried face.</p>
+        <span class="line"><b>Captain</b>¡Resguarden el cofre esmeralda! ¡De lo contrario, todos nuestros esfuerzos serán en vano!<br><em>Secure the emerald chest! Otherwise, all our efforts will have been in vain!</em></span>
+        <p class="audio-note">Audio — Spanish voices stressing the desperation.</p></div></li>
+      <li class="beat"><div class="beat__t">0:25–0:35</div><div class="beat__b">
+        <h4>The mistake revealed</h4>
+        <p>A soldier runs to the captain and tells him the chest has already been sent ashore — the men who boarded the boat are already Gorrión's accomplices, not outside attackers. Close-up of the captain's face.</p>
+        <span class="line"><b>Soldier</b>José Gorrión y cinco hombres subieron al bote con el cofre, mi capitán.<br><em>José Gorrión and five men got into the boat with the chest, my captain.</em></span>
+        <span class="line"><b>Captain</b>¡No ordené esconder el cofre en tierra!<br><em>I never ordered the chest hidden ashore!</em></span>
+        <p class="audio-note">Audio — the tone intensifies: the soldier's astonishment, the captain's fear.</p></div></li>
+      <li class="beat"><div class="beat__t">0:35–0:45</div><div class="beat__b">
+        <h4>The captain's reaction</h4>
+        <p>He slowly closes his eyes and clenches his teeth in anger. Close-up of his face, full of hatred and betrayal.</p>
+        <span class="line"><b>Captain</b>¡Gorrión!</span>
+        <p class="audio-note">Audio — the anger blends with the battle in the background; the music drops to focus the tension.</p></div></li>
+      <li class="beat"><div class="beat__t">0:45–1:00</div><div class="beat__b">
+        <h4>Cut to black and magical reveal</h4>
+        <p>Hard cut to black. Then, the silhouette of José Gorrión opening the chest. A magical green glow rises from inside and lights up his face. No dialogue.</p>
+        <p class="audio-note">Audio — magical effects and a crescendo of mysterious music.</p></div></li>
+    </ul>
+  </article>
+
+  <!-- C2 -->
+  <article class="cine wide">
+    <div class="cine__head">
+      <span class="cine__no">Cinematic 02</span>
+      <h3>Gorrión's Betrayal</h3>
+      <p class="cine__obj">Show the betrayal of the captain and the plan to flee with the chest. The focus is on tension, action and surprise when the chest reveals its power — and on the vision that marks Gorrión forever.</p>
+      <div class="cine__mood"><span>Betrayal</span><span>Escape</span><span>Hidden magic</span><span>Desperation</span></div>
+    </div>
+    <ul class="beats">
+      <li class="beat"><div class="beat__t">0:00–0:10</div><div class="beat__b">
+        <h4>The hidden ship</h4>
+        <p>Gorrión's hidden ship, inside the fort, starts moving toward a secret exit to the sea. Panels show the ship gliding through the darkness while the captain narrates the betrayal.</p>
+        <span class="line"><b>Captain · voice-over</b>Esa salida… era nuestro último recurso. Pero Gorrión… siempre estuvo un paso adelante.<br><em>That exit… was our last resort. But Gorrión… was always one step ahead.</em></span>
+        <p class="audio-note">Audio — the ship on the water, tense music building.</p></div></li>
+      <li class="beat"><div class="beat__t">0:10–0:25</div><div class="beat__b">
+        <h4>The escape</h4>
+        <p>Gorrión in command, steering his crew toward the exit. His men exchange nervous glances while the night sky lights up with explosions in the distance.</p>
+        <span class="line"><b>Gorrión</b>¡Más rápido, antes de que nos vean!<br><em>Faster, before they see us!</em></span>
+        <span class="line"><b>Gorrión's man</b>Todo está listo, capitán. Saldremos antes del amanecer.<br><em>Everything's ready, captain. We'll be out before dawn.</em></span>
+        <p class="audio-note">Audio — distant cannons, choppy water, nervous murmurs.</p></div></li>
+      <li class="beat"><div class="beat__t">0:25–0:35</div><div class="beat__b">
+        <h4>The exit collapses</h4>
+        <p>Just as the ship is about to escape, several well-aimed cannon shots bring down the exit and trap the vessel inside the fort.</p>
+        <span class="line"><b>Gorrión</b>¡¿Qué?!<br><em>What?!</em></span>
+        <span class="line"><b>Gorrión's man</b>¡Nos han atrapado!<br><em>They've trapped us!</em></span>
+        <p class="audio-note">Audio — explosions, stones and rubble falling into the sea, chaotic shouting.</p></div></li>
+      <li class="beat"><div class="beat__t">0:35–0:45</div><div class="beat__b">
+        <h4>The sinking</h4>
+        <p>With the exit blocked, the ship lists and water rushes in. Gorrión, inside, desperately tries to save the chest while everything collapses around him.</p>
+        <span class="line"><b>Gorrión</b>¡Saca el cofre! ¡Rápido!<br><em>Get the chest out! Quick!</em></span>
+        <span class="line"><b>Gorrión's man</b>¡Es demasiado tarde, hay que salir!<br><em>It's too late, we have to get out!</em></span>
+        <p class="audio-note">Audio — water flooding the ship, creaking timbers, panic.</p></div></li>
+      <li class="beat"><div class="beat__t">0:45–0:55</div><div class="beat__b">
+        <h4>He nearly dies</h4>
+        <p>Gorrión doesn't let go of the chest in time; his own men grab him by force and drag him out before the structure finishes sealing and buries him.</p>
+        <span class="line"><b>Gorrión's man</b>¡Suéltalo! ¡Te vas a morir con él!<br><em>Let it go! You'll die with it!</em></span>
+        <p class="audio-note">Audio — shouts of strain, splintering wood, ragged breathing.</p></div></li>
+      <li class="beat"><div class="beat__t">0:55–1:10</div><div class="beat__b">
+        <h4>The green glow — and the vision</h4>
+        <p>The ship disappears beneath the water, but at the last instant a green glow rises from the sea floor. Gorrión, half pulled out, manages to look toward the glow a split second before it fades — and inside the light he sees, with total clarity, a <strong>woman who belongs to no era he knows</strong>. She has no dialogue; only her face, serene, looking back at him. His men watch him, not understanding what he saw. Gorrión, silent, eyes wide open.</p>
+        <p class="audio-note">Audio — a soft, magical sound cuts off abruptly; the music drops into a supernatural atmosphere and then into near-total silence.</p></div></li>
+    </ul>
+  </article>
+
+  <!-- C3 -->
+  <article class="cine wide">
+    <div class="cine__head">
+      <span class="cine__no">Cinematic 03</span>
+      <h3>The Captain's Sacrifice</h3>
+      <p class="cine__obj">Show the Captain's sacrifice to stop Gorrión's escape. A point of no return that underlines his determination.</p>
+      <div class="cine__mood"><span>Honor</span><span>Sacrifice</span><span>Redemption</span><span>Acceptance</span></div>
+    </div>
+    <div class="note note--src" style="margin:0 20px 18px">
+      <h4>Script note</h4>
+      <p>His «sacrifice» is the decision to <strong>let himself be presumed dead</strong>, not to actually die — Cogollo survives and returns in Cinematic #4. No beat or line of dialogue should explicitly confirm his death; the ambiguity of the ending already works that way, we just need to make sure not to break it when writing the final script.</p>
+    </div>
+    <ul class="beats">
+      <li class="beat"><div class="beat__t">0:00–0:10</div><div class="beat__b">
+        <h4>The Captain's ship</h4>
+        <p>The ship advances toward the fort's exit. Shadows of the enemy cannons lining up and aiming at the vessel.</p>
+        <p class="audio-note">Audio — cannons being readied, wind and rough sea.</p></div></li>
+      <li class="beat"><div class="beat__t">0:10–0:25</div><div class="beat__b">
+        <h4>The decision</h4>
+        <p>Shots alternate between Gorrión's ship heading for the exit and the Captain's determined expression as he sees the cannons ready to fire.</p>
+        <span class="line"><b>Crewman</b>Capitán, estamos bajo ataque. Los cañones… ¡Van a derrumbar la salida!<br><em>Captain, we're under attack. The cannons… They're going to bring down the exit!</em></span>
+        <p class="audio-note">Audio — urgent Spanish voices, cannons firing.</p></div></li>
+      <li class="beat"><div class="beat__t">0:25–0:35</div><div class="beat__b">
+        <h4>Impact and sinking</h4>
+        <p>The cannon shots hit the fort's walls and block the exit. The Captain's ship is struck by a projectile and starts to sink.</p>
+        <span class="line"><b>Sailor</b>¡Nos hundimos, Capitán!<br><em>We're sinking, Captain!</em></span>
+        <p class="audio-note">Audio — impact, splintering wood, water pouring into the ship.</p></div></li>
+      <li class="beat"><div class="beat__t">0:35–0:50</div><div class="beat__b">
+        <h4>The smile</h4>
+        <p>The Captain, knee-deep in water, smiles as he looks toward the collapsed exit, knowing he has stopped Gorrión. His gaze shows acceptance and pride.</p>
+        <span class="line"><b>Captain · low voice</b>Gorrión… no escaparás.<br><em>Gorrión… you won't escape.</em></span>
+        <p class="audio-note">Audio — a tone of acceptance and sacrifice.</p></div></li>
+      <li class="beat"><div class="beat__t">0:50–1:00</div><div class="beat__b">
+        <h4>Close</h4>
+        <p>The scene fades as the water rises.</p>
+        <p class="audio-note">Audio — dramatic, melancholy music as the sound of the water grows. Silence.</p></div></li>
+    </ul>
+  </article>
+
+  <!-- C4 -->
+  <article class="cine wide">
+    <div class="cine__head">
+      <span class="cine__no">Cinematic 04</span>
+      <h3>To Rescue the Emerald Chest</h3>
+      <p class="cine__obj">The captain survives, returns to Cartagena with a new identity and launches a plan to recover the chest. Based on the real event of the coffin washed up on the coast. It's the <strong>start</strong> of a years-long effort that will end in failure —see Cinematic #5—, not a preview of imminent success.</p>
+      <div class="cine__mood"><span>Adventure</span><span>Determination</span><span>Hidden mysteries</span></div>
+    </div>
+    <ul class="beats">
+      <li class="beat"><div class="beat__t">0:00–0:10</div><div class="beat__b">
+        <h4>The coffin</h4>
+        <p>A coffin washed up on the shores of Cartagena, with waves breaking gently. The camera moves in: it's marked by time and decay.</p>
+        <p class="audio-note">Audio — the sound of the sea and a faint echo of wind.</p></div></li>
+      <li class="beat"><div class="beat__t">0:10–0:25</div><div class="beat__b">
+        <h4>The Captain appears</h4>
+        <p>The captain opens the coffin; his face tired but determined. Sunlight falls on him as he rises.</p>
+        <span class="line"><b>Captain</b>He regresado, y esta vez, con un plan.<br><em>I'm back, and this time, with a plan.</em></span></div></li>
+      <li class="beat"><div class="beat__t">0:25–0:35</div><div class="beat__b">
+        <h4>Becoming the outsider</h4>
+        <p>A bustling Cartagena market. The captain, disguised as a wealthy outsider, deals with merchants and buys the grand mansion —near the fort, strategically located—. Elegantly dressed, smiling confidently. Shot of the mansion being renovated.</p>
+        <p class="audio-note">Audio — merchants and cheerful music.</p></div></li>
+      <li class="beat"><div class="beat__t">0:35–0:50</div><div class="beat__b">
+        <h4>The cover</h4>
+        <p>Montage: the captain founds his own construction company and funds two major works at once —the <strong>House of the Inquisition</strong> and <strong>La Popa Convent</strong>—, both giving him access to labor and permits that serve as cover. He directs the mestizo workers he hires, appealing to their discontent with the Crown to win their loyalty — a cold calculation beneath the friendly smile.</p>
+        <span class="line"><b>Captain</b>Construyamos túneles bajo la obra. Nadie preguntará qué hay debajo de una iglesia.<br><em>Let's build tunnels under the works. Nobody asks what's underneath a church.</em></span></div></li>
+      <li class="beat"><div class="beat__t">0:50–1:00</div><div class="beat__b">
+        <h4>Cave-in at the dig</h4>
+        <p>A section of the tunnels he's secretly digging collapses during the works. The captain watches in horror as dust and rubble bury weeks of work — a reminder that his own crew's traps are still there, waiting.</p>
+        <p class="audio-note">Audio — collapse, shouts of surprise, falling dust.</p></div></li>
+      <li class="beat"><div class="beat__t">1:00–1:10</div><div class="beat__b">
+        <h4>The secret study</h4>
+        <p>Final montage: at night, in a study hidden beneath the Mermaid Fountain in the mansion's courtyard, the captain documents everything he already knows about the vault, the tunnels and the traps — so as not to die in them when he finally manages to reopen the way. The screen darkens over the pages of that journal.</p>
+        <span class="line"><b>Captain</b>Esta vez lo voy a hacer bien. Cada trampa, cada símbolo, cada camino falso — todo queda escrito.<br><em>This time I'll do it right. Every trap, every symbol, every false path — it's all written down.</em></span></div></li>
+    </ul>
+  </article>
+
+  <!-- C5 -->
+  <article class="cine wide">
+    <div class="cine__head">
+      <span class="cine__no">Cinematic 05</span>
+      <h3>The Ship</h3>
+      <p class="cine__obj">After years of work, the Captain finally connects the tunnels to the vault under the bay and gets as close as he ever will to the loaded ship — only to discover that without the second key, there's no humanly possible way in. It's his final defeat, not a triumphant find.</p>
+      <div class="cine__mood"><span>Determination</span><span>Discovery</span><span>Defeat</span><span>Resignation</span></div>
+    </div>
+    <ul class="beats">
+      <li class="beat"><div class="beat__t">0:00–0:10</div><div class="beat__b">
+        <h4>The tunnels, years later</h4>
+        <p>Dark tunnels dimly lit by torches. The Captain, visibly older, keeps digging with the same determination as ever — but his body is starting to feel the weight.</p>
+        <p class="audio-note">Audio — hammer on stone, the echo of drops falling in the cavern.</p></div></li>
+      <li class="beat"><div class="beat__t">0:10–0:25</div><div class="beat__b">
+        <h4>The tunnels connect</h4>
+        <p>The Captain finally links his tunnels to the vast cavern system that opens onto the bay. He consults his own journal, with years of notes and maps of traps already overcome.</p>
+        <span class="line"><b>Captain</b>Años enteros… y por fin llego.<br><em>Whole years… and at last I'm here.</em></span>
+        <p class="audio-note">Audio — music that mixes hope and weariness.</p></div></li>
+      <li class="beat"><div class="beat__t">0:25–0:40</div><div class="beat__b">
+        <h4>Reaching the ship</h4>
+        <p>The Captain reaches the entrance of the vault where the old ship lies, covered in cobwebs and mold but still loaded, just as they left it that night. A panoramic shot that comes to rest on the double-lock mechanism next to the entrance.</p>
+        <span class="line"><b>Captain</b>Ahí está. Todo este tiempo, ahí mismo.<br><em>There it is. All this time, right there.</em></span>
+        <p class="audio-note">Audio — music rising in intensity, with restrained awe.</p></div></li>
+      <li class="beat"><div class="beat__t">0:40–0:55</div><div class="beat__b">
+        <h4>The lock</h4>
+        <p>The Captain takes out his key and tries to open the mechanism. Nothing happens — the lock needs both keys turned <strong>at the same time</strong>. He tries again and again, with growing force, to no avail.</p>
+        <span class="line"><b>Captain</b>Vamos… ¡vamos!<br><em>Come on… come on!</em></span>
+        <p class="audio-note">Audio — the metal of the key grinding against the mechanism, not giving way.</p></div></li>
+      <li class="beat"><div class="beat__t">0:55–1:10</div><div class="beat__b">
+        <h4>The defeat</h4>
+        <p>The Captain slumps against the rock, exhausted, finally understanding what years of searching the sea floor never showed him: the second key isn't lost — he'll never find it by looking where it isn't. He doesn't know Gorrión is still alive, a few blocks away, with his key intact.</p>
+        <span class="line"><b>Captain · low voice</b>Gorrión… ¿dónde estás?<br><em>Gorrión… where are you?</em></span>
+        <p class="audio-note">Audio — the music fades almost completely; only the echo of dripping water remains.</p></div></li>
+    </ul>
+  </article>
+
+  <!-- C6 -->
+  <article class="cine wide">
+    <div class="cine__head">
+      <span class="cine__no">Cinematic 06</span>
+      <h3>The Emerald Chest</h3>
+      <p class="cine__obj">The Captain gives up, marries and founds the family line that, generations later, will lead to Lucía. A human ending, not a magical reveal — the Captain never sees the chest again, and this is the last time he appears in the past timeline.</p>
+      <div class="cine__mood"><span>Acceptance</span><span>Legacy</span><span>Warning</span><span>Bittersweet peace</span></div>
+    </div>
+    <div class="note note--src" style="margin:0 20px 18px">
+      <h4>Fully repurposed</h4>
+      <p>This cinematic no longer shows the Captain opening the chest —that never happens again in the story—. It becomes his ending: he gives up, grows old, starts a family. The letter that reaches Lucía doesn't come from inside the chest; it's part of what he documented in his secret study, and reaches the Tremblays as part of the journal they've been reading since Level 03.</p>
+    </div>
+    <ul class="beats">
+      <li class="beat"><div class="beat__t">0:00–0:15</div><div class="beat__b">
+        <h4>The return</h4>
+        <p>The Captain walks back through the empty tunnels, alone, empty-handed. Behind him, the vault entrance, closed forever. He reaches his secret study beneath the Mermaid Fountain.</p>
+        <p class="audio-note">Audio — slow footsteps, the cavern's echo fading little by little as he reaches the mansion.</p></div></li>
+      <li class="beat"><div class="beat__t">0:15–0:30</div><div class="beat__b">
+        <h4>The journal, closed</h4>
+        <p>He sits at his desk, surrounded by years of written pages. He runs his hand over the journal without opening it. For the first time in years, he writes nothing new.</p>
+        <span class="line"><b>Captain</b>No voy a volver a entrar. Lo sé, y ya no me duele decirlo.<br><em>I'm never getting back in. I know it, and it no longer hurts to say it.</em></span>
+        <p class="audio-note">Audio — near-total silence, only the rustle of old pages.</p></div></li>
+      <li class="beat"><div class="beat__t">0:30–0:45</div><div class="beat__b">
+        <h4>The letter</h4>
+        <p>He takes a blank sheet and begins writing a letter, not knowing exactly who it will reach one day — only that someone, generations later, will find it along with everything else he documented.</p>
+        <span class="line"><b>Captain</b>Quienquiera que leas esto algún día: el cofre no es un regalo. Es una carga. Guárdala bien, o no la busques nunca.<br><em>Whoever you are, reading this one day: the chest is not a gift. It's a burden. Guard it well, or never look for it.</em></span>
+        <p class="audio-note">Audio — quill on paper, soft and melancholy music.</p></div></li>
+      <li class="beat"><div class="beat__t">0:45–1:00</div><div class="beat__b">
+        <h4>A new life</h4>
+        <p>Short montage: the Captain, settled for good as the «wealthy outsider», marries in a simple ceremony at the mansion itself. Years later, he appears surrounded by children and grandchildren in the same courtyard, beside the fountain.</p>
+        <p class="audio-note">Audio — warm music, family voices and laughter in the background.</p></div></li>
+      <li class="beat"><div class="beat__t">1:00–1:10</div><div class="beat__b">
+        <h4>Close</h4>
+        <p>As an old man, he looks at the Mermaid Fountain from a second-floor window, with a quiet peace on his face. He never revealed his secret. Fade to black.</p>
+        <p class="audio-note">Audio — the music fades gently, leaving only the sound of the fountain's water. Generations later, that story is still waiting in the journal.</p></div></li>
+    </ul>
+  </article>
+</section>
+
+<!-- ============ 11 LEVELS ============ -->
+<section id="niveles">
+  <div class="sec__head"><span class="sec__num">11</span><h2>The ten levels</h2><span class="chip chip--wip">Draft</span></div>
+  <div class="wrap stack">
+    <p>The campaign is a fixed sequence of ten levels. The first two are tutorials; from the third onward each level introduces a new mechanic and rotates the playable character.</p>
+  </div>
+  <div class="note note--open">
+    <h4>Sheets to reconcile with the new beat sheet</h4>
+    <p>The section <a href="#historia">Beat sheet — level by level</a> rewrote the plot of levels <strong>01, 03, 04, 05, 06 and 07</strong> in much more detail than their individual sheets below —the inheritance letter, the replica of the chest, the neighbor's two thefts, the legend of la Sarnosa, Étienne and Éliane getting trapped in Level 07—. The sheets still show the earlier, simpler version. Until the level-by-level reconciliation pass is done, <strong>the beat sheet takes precedence</strong> over the narrative content of these sheets.</p>
+  </div>
+
+  <div class="tbl-scroll wide">
+    <table>
+      <thead><tr><th>#</th><th>Level</th><th>Character</th><th>Mechanic introduced</th></tr></thead>
+      <tbody>
+        <tr><td class="mono">01</td><td><strong>The News</strong></td><td>Family</td><td>Movement, interaction, inventory, box puzzle</td></tr>
+        <tr><td class="mono">02</td><td><strong>The Airport</strong></td><td>Family</td><td>Deciphering clues, NPC interaction</td></tr>
+        <tr><td class="mono">03</td><td><strong>The Mansion</strong></td><td>Julien</td><td>Text riddle, minigame, wildcard (Leti)</td></tr>
+        <tr><td class="mono">04</td><td><strong>The Secret Room</strong></td><td>—</td><td>Pure narrative link</td></tr>
+        <tr><td class="mono">05</td><td><strong>The Neighbor</strong></td><td>Julien</td><td>Stealth, detection, checkpoints</td></tr>
+        <tr><td class="mono">06</td><td><strong>House of the Inquisition</strong></td><td>Lucía</td><td>Suspense, day/night cycle, using an item in place</td></tr>
+        <tr><td class="mono">07</td><td><strong>The Tunnels</strong></td><td>Étienne + Éliane</td><td>Dual control, 3D platforming, deciphering with the journal</td></tr>
+        <tr><td class="mono">08</td><td><strong>The Convent (La Popa)</strong></td><td>—</td><td>Vertical maze, rail restoration</td></tr>
+        <tr><td class="mono">09</td><td><strong>The Castle (Fort)</strong></td><td>Julien</td><td>Race against time, sabotaging the environment</td></tr>
+        <tr><td class="mono">10</td><td><strong>The Ship</strong></td><td>Whole family</td><td>Positioning, balance, two-key riddle</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- L1 -->
+  <article class="level">
+    <div class="level__head">
+      <div class="level__num">01</div>
+      <div class="level__id">
+        <h3>The News</h3>
+        <div class="level__meta"><span class="level__pc">Tutorial</span><span class="level__tag">The Tremblays' house, Canada</span></div>
+      </div>
+    </div>
+    <dl class="spec">
+      <dt>Objective</dt><dd>Introduce the core mechanics: movement, object interaction and vocabulary acquisition. Players help the family pack by finding four key items spread around the house.</dd>
+      <dt>Theme and mood</dt><dd>A cozy domestic atmosphere, getting ready for a big trip. Soft, natural afternoon light through the windows. Calm with growing anticipation. Gentle, melodic music; footsteps, doors and drawers reinforce interaction.</dd>
+      <dt>Spaces</dt><dd><ul class="plain">
+        <li><strong>Living room</strong> — starting point. The mother assigns the task. A bright space with photographs and comfy furniture.</li>
+        <li><strong>Kitchen</strong> — the yellow hat is in a cupboard. Introduces the opening-objects mechanic.</li>
+        <li><strong>Attic</strong> — the red suitcase, behind stacked boxes that have to be moved. Introduces puzzle-solving.</li>
+        <li><strong>Master bedroom</strong> — the blue bag on a chair and the green suitcase inside a locked wardrobe.</li>
+      </ul></dd>
+      <dt>Key items</dt><dd>Yellow hat · Red suitcase · Blue bag · Green suitcase. The wardrobe key is hidden somewhere in the house, to force searching and intrigue.</dd>
+      <dt>Mechanics</dt><dd><ul class="plain">
+        <li><strong>Third-person movement</strong> (WASD) with an orbital camera, points of interest highlighted in the environment.</li>
+        <li><strong>Object interaction</strong>: walking up and activating items shows and plays «sombrero amarillo» (<em>yellow hat</em>) — noun plus adjective.</li>
+        <li><strong>Inventory</strong> available at any time.</li>
+        <li><strong>Simple puzzle</strong>: moving boxes in the attic.</li>
+        <li><strong>Contextual dialogue</strong>: «Hola, ¿cómo te puedo ayudar?» (<em>Hi, how can I help you?</em>) at the start, «Adiós, hasta pronto» (<em>Goodbye, see you soon</em>) when the mission ends.</li>
+      </ul></dd>
+      <dt>Flow</dt><dd><ol class="flow">
+        <li>The mother assigns the mission in the living room.</li>
+        <li>The player explores the rooms collecting the items.</li>
+        <li>The inventory and first puzzles are introduced together with the vocabulary.</li>
+        <li>With all four items, the player returns to the living room and hands them over.</li>
+        <li>Transition screen with the logo and the next level's name, 3 to 5 seconds.</li>
+      </ol></dd>
+      <dt>Resources</dt><dd><strong>Art</strong> — assets for the four items, furniture and home decor, each item with its own highlight. <strong>Programming</strong> — third-person movement, contextual interaction, simple puzzles, inventory, area loading. <strong>QA</strong> — interaction with each item, vocabulary clarity, mobile stability.</dd>
+    </dl>
+  </article>
+
+  <!-- L2 -->
+  <article class="level">
+    <div class="level__head">
+      <div class="level__num">02</div>
+      <div class="level__id">
+        <h3>The Airport</h3>
+        <div class="level__meta"><span class="level__pc">Tutorial</span><span class="level__tag">First riddle</span></div>
+      </div>
+    </div>
+    <dl class="spec">
+      <dt>Objective</dt><dd>Guide the player through the airport while introducing the first riddle based on visual clues and dialogue. They must find the right gate to Cartagena by following the clues on a flyer. NPC interaction is introduced.</dd>
+      <dt>Theme and mood</dt><dd>Travel and exploration in a public setting. Curiosity and mild confusion, with the feeling of finding your way in a large, crowded space.</dd>
+      <dt>Spaces</dt><dd><ul class="plain">
+        <li><strong>Airport</strong> — a large space full of people, with signs guiding travelers. Bright lighting, announcements and constant movement.</li>
+        <li><strong>Boarding gates</strong> — the key area where the riddle is solved.</li>
+        <li><strong>Counters and waiting areas</strong> — where NPCs give directions or mention their jobs.</li>
+      </ul></dd>
+      <dt>Key items</dt><dd><strong>Flyer with clues</strong> in Spanish, with instructions to follow the gates marked with a red circle. <strong>Boarding gates</strong> with different symbols; only one has the red circle, the rest are distractions.</dd>
+      <dt>Mechanics</dt><dd>Third-person movement, object interaction and inventory as in Level 01, plus: <strong>solving the riddle</strong> by interpreting the flyer, and <strong>NPC interaction</strong> with characters who introduce themselves saying «Hola, soy [name]». When asked «Do you speak English?» they respond with confusion and explain their job.</dd>
+      <dt>Flow</dt><dd><ol class="flow">
+        <li>Arrival at the airport and the flyer is handed out.</li>
+        <li>Exploring counters and waiting areas, talking with NPCs.</li>
+        <li>Identifying the gate with the red circle.</li>
+        <li>Boarding and transition to Cartagena.</li>
+      </ol></dd>
+    </dl>
+  </article>
+
+  <!-- L3 -->
+  <article class="level">
+    <div class="level__head">
+      <div class="level__num">03</div>
+      <div class="level__id">
+        <h3>The Mansion</h3>
+        <div class="level__meta"><span class="level__pc">Playable: Julien</span><span class="level__tag">Arrival in Cartagena</span></div>
+      </div>
+    </div>
+    <dl class="spec">
+      <dt>Objective</dt><dd>Narrative exploration of the family mansion, introducing puzzle-solving and two minigames —cleaning the Mermaid Fountain by hunting colored frogs, and preparing a recipe in the kitchen—, both designed to reinforce Spanish vocabulary, while the historic setting and the family story unfold.</dd>
+      <dt>Theme and mood</dt><dd>Mystery and historic exploration with family humor. Discovery and curiosity, contrasted with the lightness of the dialogue and the boy's comments about how dirty the fountain is.</dd>
+      <dt>Spaces</dt><dd>
+        <p><strong>First floor.</strong></p>
+        <ul class="plain">
+          <li><strong>Outdoor area</strong> — courtyards and the Mermaid Fountain, the level's focal point. Gardens with interactive items, pirate statues and reliefs.</li>
+          <li><strong>Living room</strong> — main entrance connecting to the kitchen and courtyards. Central area for interacting with the family.</li>
+          <li><strong>Kitchen</strong> — interactive utensils and appliances to expand vocabulary, with details from the colonial past.</li>
+          <li><strong>Inner courtyard</strong> — a central garden reachable from the kitchen and living room, with more historic items and another view of the fountain.</li>
+        </ul>
+        <p><strong>Second floor.</strong></p>
+        <ul class="plain">
+          <li><strong>Library</strong> — the most narrative space. Tall shelves and a large window. This is where Leti the parrot is introduced, perched up high, encouraging vertical exploration.</li>
+          <li><strong>Bedrooms</strong> — environmental details and items with clues about the family story.</li>
+          <li><strong>Attic</strong> — dusty and cluttered, full of relics. Introduces future mysteries.</li>
+        </ul>
+      </dd>
+      <dt>Key items</dt><dd><ul class="plain">
+        <li><strong>Family journal</strong> — contains the clues to the fountain riddle. On a high shelf in the library, reachable after interacting with Leti.</li>
+        <li><strong>Mermaid Fountain</strong> — presents the riddle <em>«Arriba el cielo, al medio el mar, abajo la verdad»</em> (<em>Above, the sky; in the middle, the sea; below, the truth</em>).</li>
+        <li><strong>Julien's drone</strong> — the tool for the fountain minigame and the character's constant companion.</li>
+        <li><strong>The book «Ranas de Colombia»</strong> (<em>Frogs of Colombia</em>) — a species guide Éliane finds in the mansion. When the minigame starts it moves into the interface as a reference catalog; it's the minigame's vocabulary list turned into an object.</li>
+        <li><strong>Colored frogs</strong> — they live in the fountain; they have to be caught to empty it. Each color is a different species, with its own vocabulary. Many look poisonous, so they mustn't be touched — hence the drone. They also fight each other if mixed wrong.</li>
+        <li><strong>Pantry</strong> — especially large, inside the kitchen; it holds all the banquet ingredients.</li>
+        <li><strong>Recipe list</strong> — the butler's wife gives it to the kids, in Spanish.</li>
+        <li><strong>Leti the parrot</strong> — wildcard NPC, gives hints and unlocks things.</li>
+        <li><strong>Pirate statues</strong> — interactive, they teach the city's pirate history.</li>
+      </ul></dd>
+      <dt>Mechanics</dt><dd><ul class="plain">
+        <li><strong>Fountain puzzle</strong> based on interpreting the inscription.</li>
+        <li><strong>«Frog Hunt» minigame — played with the drone, as a pair.</strong> Julien gets the frogs out of the pond by flying his drone while Éliane identifies them and calls out their color in Spanish. The frogs swim erratically and flee if the drone gets too close. Marking a frog opens a <strong>capture zone</strong> that follows the drone and keeps shrinking; if the frog stays inside long enough before the zone closes, it's caught — if not, it escapes and you try again. A per-color (species) counter tracks how many have been caught. Full detail below.</li>
+        <li><strong>The drone as a character.</strong> During the minigame the drone doesn't act like a mere tool: it reacts, gets impatient, seems to anticipate. Julien talks to it. It's never clarified whether it obeys or decides — see the <a href="#personajes">ambiguity rule</a>.</li>
+        <li><strong>«The Banquet» minigame.</strong> Detailed below — decipher the recipe, fetch the ingredients from the pantry and prepare it in the cooking area.</li>
+        <li><strong>Interaction with Leti</strong>: the boy asks her to come down and the parrot answers <em>«Leti arriba»</em> (<em>Leti up</em>). A minigame to teach up, down, left and right.</li>
+        <li><strong>Secondary attic puzzle</strong>: moving boxes and furniture.</li>
+        <li><strong>Gathering clues</strong> through the journal, plus optional environmental interactions that enrich the world.</li>
+      </ul></dd>
+      <dt>Flow</dt><dd><ol class="flow">
+        <li>Living room: the mother assigns the mission of emptying the fountain and mentions the pirate items.</li>
+        <li>Outdoor courtyard: the boy jokes about the dirt and the frogs; the dad comments on how much they loved pirates; the daughter notices the text about the mermaids.</li>
+        <li>Touching the riddle highlights the journal in the interface.</li>
+        <li>Once the riddle is solved, the frog hunt minigame starts until the fountain is empty.</li>
+        <li>Exploring the first floor: in the kitchen, the butler's wife asks for help with the banquet — The Banquet minigame.</li>
+        <li>Second floor: the library and meeting Leti.</li>
+        <li>Bedrooms and attic.</li>
+        <li>Back to the living room with the journal. A short cinematic closes the level.</li>
+      </ol></dd>
+      <dt>Feedback</dt><dd>Soft highlight on interactive items. Water animation as the fountain empties, frogs swimming/jumping. In the frog hunt, the capture zone visibly shrinks and changes color on success or failure, with a different sound for each result. Counter of frogs caught per color. Immediate audio feedback when picking up items and ingredients.</dd>
+      <dt>Technical</dt><dd>Area loading when passing through doors. The journal is accessible from a persistent icon that unfolds without interrupting play. Autosave at key points. Clear, adjustable typography. On mobile, the frog hunt uses direct touch on the screen instead of the original prototype's mouse cursor.</dd>
+      <dt>Resources</dt><dd><strong>Art</strong> — mansion interiors with historic details, paintings, pirate statues and reliefs; the Mermaid Fountain with frogs of different colors and a green glow when solved; a large pantry, ingredients and kitchen utensils; models of Leti and the butler's wife with animated expressions; Julien's turtle drone, with personality in its animation (tilts, reactions, impatience). <strong>Programming</strong> — fountain puzzle, frog hunt minigame (spawner, erratic movement, shrinking capture zone), The Banquet minigame (recipe deciphering, collecting quantities, preparation station with actions and timings), Leti's dialogue, exploration of both floors. <strong>QA</strong> — smoothness of both minigames and the fountain puzzle, interactions with Leti and items, mobile performance.</dd>
+    </dl>
+    <div class="note note--src">
+      <h4>Source</h4>
+      <p>The frog hunt minigame already has a working prototype in <code>My project/Assets/Scripts/ranas/</code> (<code>FrogSpawner</code>, <code>FrogMovement</code>, <code>CaptureArea</code>, <code>FrogCounterUI</code>): it spawns frogs in up to 5 colors with configurable probabilities, each with its own movement and fleeing, and a capture zone that shrinks over time. <strong>Pending adaptation:</strong> in the prototype the capture zone follows the mouse cursor; now it must follow <strong>the drone</strong>, which the player flies. The Banquet minigame —described in detail below— is new, with no prototype yet.</p>
+    </div>
+
+    <h4 style="margin-top:26px">«Frog Hunt» minigame — detailed design</h4>
+    <div class="wrap stack">
+      <p>The minigame opens with a scene between the two siblings that sets up, in under a minute, all its rules: why the frogs can't be touched, what the book is for, and whose idea the drone was. The dialogue is spoken in Spanish in-game; English translations are given below each line.</p>
+    </div>
+
+    <div class="cine wide" style="margin-top:18px">
+      <div class="cine__head">
+        <span class="cine__no">Opening scene</span>
+        <h3>The drone idea</h3>
+        <p class="cine__obj">Lucía is heard in the distance and Éliane remembers they have to clean the fountain.</p>
+      </div>
+      <ul class="beats">
+        <li class="beat"><div class="beat__t">Julien</div><div class="beat__b">
+          <p>Laughing.</p>
+          <span class="line">Tendremos que sacar las ranas primero. Suerte que amas los animales, porque yo no pienso tocarlos.<br><em>We'll have to get the frogs out first. Lucky you love animals, because I'm not touching them.</em></span></div></li>
+        <li class="beat"><div class="beat__t">Éliane</div><div class="beat__b">
+          <p>Holding a book. She reads the title with an English accent.</p>
+          <span class="line">Mira esto. <em>Ranas de Colombia.</em><br><em>Look at this. «Frogs of Colombia».</em></span></div></li>
+        <li class="beat"><div class="beat__t">Julien</div><div class="beat__b">
+          <p>He takes the book from her while correcting her, rolling the <em>rr</em> properly.</p>
+          <span class="line">No se dice así. Se dice <strong>Ranas de Colombia</strong>.<br><em>That's not how you say it. It's «Ranas de Colombia».</em></span></div></li>
+        <li class="beat"><div class="beat__t">Éliane</div><div class="beat__b">
+          <p>With a mocking giggle.</p>
+          <span class="line">Qué ruidito tan chistoso. Usaré este libro para sacar las ranas de la fuente sin que se peleen.<br><em>What a funny little noise. I'll use this book to get the frogs out of the fountain without them fighting.</em></span></div></li>
+        <li class="beat"><div class="beat__t">Julien</div><div class="beat__b">
+          <span class="line">No será tan fácil. Muchas de estas parecen venenosas, será mejor no tocarlas.<br><em>It won't be that easy. A lot of these look poisonous, better not touch them.</em></span></div></li>
+        <li class="beat"><div class="beat__t">Éliane</div><div class="beat__b">
+          <span class="line">Qué suerte. Digámosle a mamá que podríamos morir y no tendremos que limpiar la fuente nosotros.<br><em>Lucky us. Let's tell Mom we could die and then we won't have to clean the fountain ourselves.</em></span></div></li>
+        <li class="beat"><div class="beat__t">Julien</div><div class="beat__b">
+          <p>It hits him. The siblings exchange a mischievous look.</p>
+          <span class="line">¡Oh! Usemos al dron para que las coja, y lo manejamos de lejos.<br><em>Oh! Let's use the drone to grab them, and we fly it from far away.</em></span></div></li>
+        <li class="beat"><div class="beat__t">Éliane</div><div class="beat__b">
+          <p>She thinks for a second and bursts out, thrilled. They run off. <strong>The book slides into the interface</strong> and stays there as a reference guide.</p>
+          <span class="line">¡GRAN IDEA!<br><em>GREAT IDEA!</em></span></div></li>
+      </ul>
+    </div>
+
+    <div class="wrap stack">
+      <p>The scene sets up four gameplay rules without explaining any of them as a tutorial:</p>
+      <ul class="plain">
+        <li><strong>The frogs are poisonous → don't touch them.</strong> The diegetic justification for the drone: it has to be flown <em>from a distance</em>.</li>
+        <li><strong>The frogs fight each other.</strong> It's not enough to get them out: they have to come out in the right order or combination so they don't clash.</li>
+        <li><strong>The book <em>Ranas de Colombia</em> is the guide.</strong> When the scene ends it goes from being an object in the world to a permanent interface element: the catalog where each species, its color and its Spanish name can be looked up. In practice it's <strong>the minigame's vocabulary list</strong> presented as an object in the world.</li>
+        <li><strong>Pronunciation matters.</strong> The <em>rr</em> gag establishes it without saying it, and incidentally flips the expected hierarchy: the younger brother corrects the older sister.</li>
+      </ul>
+    </div>
+
+    <h4 style="margin-top:22px">Role split: both siblings play</h4>
+    <div class="wrap stack">
+      <p>Although the controlled character is Julien, the minigame is <strong>cooperative</strong> and each sibling does half:</p>
+      <ul class="plain">
+        <li><strong>Éliane — the spotter.</strong> She locates the frogs and tells Julien <strong>which color of frog she's found</strong>, naming it in Spanish. She's the one who checks the book. For the player this works as a listening-comprehension exercise: you have to understand the color she says to know which frog to go for.</li>
+        <li><strong>Julien — the pilot.</strong> He flies the drone, closes the capture zone over the frog she pointed out and pulls it out.</li>
+      </ul>
+      <p>Their back-and-forth during play is also the vehicle for humor and for the sibling bond: she teases his pronunciation, he teases that she got the easy part, and both comment on what comes out of the fountain.</p>
+    </div>
+    <div class="note note--open">
+      <h4>Still to define</h4>
+      <p>How many species are in the book and which ones —they should be real Colombian frogs, consistent with the title—; what exactly happens when two incompatible frogs meet and how that's communicated to the player; where the extracted frogs go (separate containers per species, which would turn extraction into a color-sorting task?); and whether Éliane names only the color or also the species, which changes the minigame's vocabulary load.</p>
+    </div>
+
+    <h4 style="margin-top:26px">«The Banquet» minigame — detailed design</h4>
+    <div class="wrap stack">
+      <p>The Tremblay kids help the <strong>butler's wife</strong> prepare a banquet. She gives them a <strong>list of recipes</strong> in Spanish; since the kids don't know the language, they first have to <strong>decipher</strong> each recipe to understand which ingredients it uses, in what quantity, which cooking action each one needs (chop, boil, mash, mix) and, if the step calls for it, how long it takes.</p>
+    </div>
+    <ol class="flow wide">
+      <li><strong>The request.</strong> The butler's wife hands over the banquet's recipe list, in Spanish.</li>
+      <li><strong>Deciphering the recipe.</strong> Using the <a href="#mecanicas">Decipher</a> mechanic, the player interprets the recipe: which ingredients, what quantity, which action and —when applicable— what cooking time.</li>
+      <li><strong>Going to the pantry.</strong> The pantry is especially large; the player goes through its shelves finding and collecting the ingredients the deciphered recipe calls for, in the right quantities.</li>
+      <li><strong>Preparation.</strong> Back in the cooking area, the player places on the workstation: the right quantity of each ingredient, the matching action (chop / boil / mash / mix) and, if the step requires it, the stated time.</li>
+      <li><strong>Result.</strong> If the recipe was prepared correctly, a <strong>finished dish</strong> comes out. If something goes wrong, <strong>the ingredients used are lost</strong> and the player must go back to the pantry for more before trying again.</li>
+    </ol>
+    <div class="note note--open">
+      <h4>Still to define</h4>
+      <p>How many recipes make up the banquet and whether they're cooked in a fixed or free order; the interaction detail for each cooking action (are chop/boil/mash/mix four distinct minigames or gestures, or a single generic interaction with different animations); whether cooking time runs in real time while the player keeps playing or pauses the scene; and how harsh the failure penalty is —are only that attempt's ingredients lost, or does it also count against some level limit.</p>
+    </div>
+  </article>
+
+  <!-- L4 -->
+  <article class="level">
+    <div class="level__head">
+      <div class="level__num">04</div>
+      <div class="level__id">
+        <h3>The Secret Room</h3>
+        <div class="level__meta"><span class="level__pc">Narrative link</span><span class="level__tag">2–3 minutes</span></div>
+      </div>
+    </div>
+    <dl class="spec">
+      <dt>Objective</dt><dd>Introduce a story-critical space where the player discovers key clues about the Cartagena mystery. It works as a narrative link more than a gameplay challenge.</dd>
+      <dt>Theme and mood</dt><dd>Discovery and mystery. Anticipation and tension, with an atmosphere of secrecy and revelation in dim surroundings.</dd>
+      <dt>Spaces</dt><dd>A hidden room, dimly lit by lights that switch on automatically when entering. Walls covered with old maps, documents and artifacts related to the history of Cartagena and the chest.</dd>
+      <dt>Key items</dt><dd><strong>Journal page</strong> — a piece of the family journal with three places highlighted on a map of Cartagena and an «X» marking Fort San Felipe. It's the main clue to move forward.</dd>
+      <dt>Mechanics</dt><dd>Third-person movement, object interaction and inventory. Contained exploration: examining the map, the documents and the artifacts.</dd>
+      <dt>Flow</dt><dd><ol class="flow">
+        <li>The player enters and the lights switch on by themselves, illuminating the important items.</li>
+        <li>They examine the journal page with the three places and the «X» on San Felipe.</li>
+        <li>Once the page is picked up, the level ends and the story moves to the next destination.</li>
+      </ol></dd>
+      <dt>Feedback</dt><dd>Dim automatic lighting on entering, with a dramatic effect. The journal page and the important artifacts glow subtly. Minimal interface: only key items and clues are shown on interaction.</dd>
+      <dt>Resources</dt><dd><strong>Art</strong> — hidden environment with maps, old documents and artifacts; design of the map with the three places and the «X». <strong>Programming</strong> — automatic lighting system, interaction with the journal page. <strong>QA</strong> — checking interactions and the light activation.</dd>
+    </dl>
+  </article>
+
+  <!-- L5 -->
+  <article class="level">
+    <div class="level__head">
+      <div class="level__num">05</div>
+      <div class="level__id">
+        <h3>The Neighbor</h3>
+        <div class="level__meta"><span class="level__pc">Playable: Julien</span><span class="level__tag">Stealth level</span></div>
+      </div>
+    </div>
+    <dl class="spec">
+      <dt>Objective</dt><dd>Recover the family journal by sneaking into the neighbor's house undetected. The stealth mechanic is introduced, with security cameras and staff patrolling the property.</dd>
+      <dt>Theme and mood</dt><dd>Stealth, tension and challenge. Suspense, caution and a touch of adrenaline: the player must stay alert at all times, creating a sense of lurking danger.</dd>
+      <dt>Spaces</dt><dd><ul class="plain">
+        <li><strong>Outside</strong> — a large garden with bushes, fences and alternate routes. Some bushes work as temporary hiding spots.</li>
+        <li><strong>Inside</strong> — living room, the neighbor's office (where the journal is) and corridors with cameras positioned to cover the easy routes.</li>
+        <li><strong>Hiding spots</strong> — wardrobes, curtains and furniture.</li>
+      </ul></dd>
+      <dt>Key items</dt><dd><strong>Security cameras</strong> with observable movement patterns. <strong>Patrolling staff</strong> with fixed routes to memorize. <strong>Family journal</strong>, on the office desk.</dd>
+      <dt>Mechanics</dt><dd><ul class="plain">
+        <li><strong>Detection bar</strong> showing how close the player is to being discovered; if it fills up, they're caught.</li>
+        <li><strong>Disable cameras</strong> using hidden switches.</li>
+        <li><strong>Temporary hiding spots</strong> in wardrobes or behind furniture.</li>
+        <li><strong>Checkpoints</strong> to resume the level without replaying it all.</li>
+      </ul></dd>
+      <dt>Flow</dt><dd><ol class="flow">
+        <li>Start in the garden: observe and plan the route.</li>
+        <li>Advance using bushes and natural cover up to the entrance.</li>
+        <li>Inside: new cameras and patrols; disable cameras when needed.</li>
+        <li>Reach the office: grab the journal fast.</li>
+        <li>Escape: get back to the garden unseen, by the same route or a new, safer one.</li>
+      </ol></dd>
+      <dt>Feedback</dt><dd>Detection bar at the top of the screen. Visible vision cones on the cameras. Staff make noise when they get close. Highlighted switches. If the player is spotted, a visual and audio alert and a fade-out before restarting at the checkpoint.</dd>
+      <dt>Resources</dt><dd><strong>Art</strong> — garden and interiors of a modern house, staff with patrol animations and varied outfits, the neighbor as a distinctive character, cameras with vision cones, detection indicators. <strong>Programming</strong> — patrol route AI, camera and switch system, detection bar, hiding spots, checkpoints. <strong>QA</strong> — AI and camera detection, stealth validation, mobile performance.</dd>
+    </dl>
+  </article>
+
+  <!-- L6 -->
+  <article class="level">
+    <div class="level__head">
+      <div class="level__num">06</div>
+      <div class="level__id">
+        <h3>House of the Inquisition</h3>
+        <div class="level__meta"><span class="level__pc">Playable: Lucía</span><span class="level__tag">Museum · suspense</span></div>
+      </div>
+    </div>
+    <dl class="spec">
+      <dt>Objective</dt><dd>The mother explores the House of the Inquisition looking for a key that gives her access to a gate closed to the public. She solves riddles, finds key items and uncovers the place's dark secrets.</dd>
+      <dt>Theme and mood</dt><dd>Suspense, mystery and dark history. A tense atmosphere with a constant feeling of being chased: screams, chains and unsettling whispers.</dd>
+      <dt>Spaces</dt><dd><ul class="plain">
+        <li><strong>Main entrance</strong> — dark and dusty, with period artifacts. A big creaking wooden door. Hanging candelabras; paintings of historic figures whose eyes seem to follow the player.</li>
+        <li><strong>Scaffold</strong> — an unsettling central area, with long shadows and a large swinging pendulum. In the middle, a lever connected to a secret entrance. Worn wooden stands and judgment chairs.</li>
+        <li><strong>Rooms and corridors</strong> — torture instruments, books and documents from the Inquisition trials. Display cases and portraits of inquisitors.</li>
+        <li><strong>Hidden tunnels</strong> — at the end of the level. A door with a mark identical to the journal's. Stone passages, damp floor and flickering lights revealing ancient symbols.</li>
+      </ul></dd>
+      <dt>Key items</dt><dd><strong>Key</strong> to open the gate closed to the public. The scaffold's <strong>lever</strong>, which triggers a secret entrance. <strong>Journal</strong>, which explains the mark on the door and gives historical context.</dd>
+      <dt>Mechanics</dt><dd>Third-person movement, interaction and inventory. <strong>Interactive exploration</strong> room by room. <strong>Horror immersion</strong> with distant footsteps, screams and chains. <strong>Puzzle-solving</strong> tied to the history of the Inquisition.</dd>
+      <dt>Flow</dt><dd><ol class="flow">
+        <li>In front of the museum: the mother talks about the importance of the key and the rumors about the place.</li>
+        <li>Entrance: a short sequence showing the oppressive decor; screams and chains in the background.</li>
+        <li>Lobby: interacting with exhibits that give clues about the history and the key.</li>
+        <li>Searching the rooms for the key, solving minor riddles.</li>
+        <li>Scaffold: pulling the lever unlocks a secret passage, still inaccessible.</li>
+        <li>Discovering the door with the mark identical to the journal's.</li>
+        <li>The mother has to come back at night, when the house is less guarded.</li>
+        <li>Placing the key item in the right spot: the door opens.</li>
+        <li>Access to the tunnels: darkness, echoes and moving shadows.</li>
+      </ol></dd>
+      <dt>Feedback</dt><dd>The inventory highlights the item in hand and its potential use. Shadows that seem to move, dim lights that glow near important items. Subtle changes in the music when the mother is close to being discovered.</dd>
+      <dt>Resources</dt><dd><strong>Art</strong> — museum with exhibits, historic objects, the gate and the scaffold lever; tension lighting with flickers and shadows. <strong>Programming</strong> — stealth and riddle mechanics, object and event interaction system. <strong>QA</strong> — checking interactions and flow consistency. Ambient sound that changes by location; smooth transitions between rooms and tunnels.</dd>
+    </dl>
+  </article>
+
+  <!-- L7 -->
+  <article class="level">
+    <div class="level__head">
+      <div class="level__num">07</div>
+      <div class="level__id">
+        <h3>The Tunnels</h3>
+        <div class="level__meta"><span class="level__pc">Playable: Étienne + Éliane</span><span class="level__tag">3D platforming · maze</span></div>
+      </div>
+    </div>
+    <dl class="spec">
+      <dt>Objective</dt><dd>Father and daughter make their way through the underground tunnels connecting the mansion to the fort, solving riddles based on the pirate journal, getting through platforming sections and cooperating between both characters.</dd>
+      <dt>Theme and mood</dt><dd>Underground exploration, riddles and dangers beneath the ocean. Claustrophobia and uncertainty, with the feeling that the ocean is overhead at all times: seeping water, creaking structure and the imminent threat of cave-ins or flooding.</dd>
+      <dt>Spaces</dt><dd><ul class="plain">
+        <li><strong>Entrance</strong> — beneath the mansion, crumbling, with cracks in the floor and dripping stone walls. Roots and moss create a damp atmosphere.</li>
+        <li><strong>Corridors</strong> — narrow and winding, with ruined stretches. Round, submarine-hatch-style windows let you see the ocean above.</li>
+        <li><strong>Platforming sections</strong> — destroyed stretches that force jumping, crouching and building makeshift bridges.</li>
+        <li><strong>Riddle chambers</strong> — wide rooms with walls covered in ancient inscriptions that are deciphered with the pirate journal.</li>
+        <li><strong>Exit</strong> — connects to the fort, blocked by an old door that only opens by solving the final riddle.</li>
+      </ul></dd>
+      <dt>Key items</dt><dd><strong>Pirate journal</strong> — guide and tool: clues, old maps and symbol translations. <strong>Rope and planks</strong> — repair broken bridges. <strong>Mechanism lever</strong> — triggers secret doors. <strong>Ancient key</strong> — opens the final door, hidden behind the main riddle.</dd>
+      <dt>Mechanics</dt><dd><ul class="plain">
+        <li><strong>Dual control.</strong> The father is stronger: he moves heavy objects, lays bridges and seals gaps. The daughter is more agile: she gets through small spaces, translates riddles and operates complex mechanisms.</li>
+        <li><strong>Platforming.</strong> Jumps between platforms, building bridges with objects in the environment, crouching to avoid obstacles, planks to cross collapsed sections.</li>
+        <li><strong>Riddles.</strong> Consulting the journal to translate and open hidden doors; placing objects in specific spots or pulling levers.</li>
+        <li><strong>Flooding risk.</strong> The tunnels flood if gaps aren't plugged or sections aren't sealed in time, adding urgency.</li>
+      </ul></dd>
+      <dt>Flow</dt><dd><ol class="flow">
+        <li>Tunnel entrance: the characters talk about how hard it'll be and about the journal's clues.</li>
+        <li>Initial exploration with complementary abilities; alternate paths with clues hidden in the walls.</li>
+        <li>First riddle chamber: decipher inscriptions to open a secret door.</li>
+        <li>Collapsed section: the father builds bridges while the daughter explores narrow passages.</li>
+        <li>The music builds as they near the final door; the symbol riddle is solved and the way into the fort opens.</li>
+      </ol></dd>
+      <dt>Feedback</dt><dd>The inventory highlights tools and their potential use. Shadows moving with the ocean light through the hatches, floating particles, dripping water. Water echoes and structural vibrations warn of cave-ins or flooding.</dd>
+      <dt>Resources</dt><dd><strong>Art</strong> — dark, damp tunnels mixing old architecture with modern remains, submarine windows and ancient mechanisms. <strong>Programming</strong> — platforming, dual interaction, riddle system. <strong>QA</strong> — smooth control of both characters.</dd>
+    </dl>
+  </article>
+
+  <!-- L8 -->
+  <article class="level">
+    <div class="level__head">
+      <div class="level__num">08</div>
+      <div class="level__id">
+        <h3>The Convent (La Popa)</h3>
+        <div class="level__meta"><span class="level__pc">Vertical maze</span><span class="level__tag">Spiral staircase</span></div>
+      </div>
+    </div>
+    <dl class="spec">
+      <dt>Objective</dt><dd>Explore the convent, solve environmental puzzles and find the secret entrance leading to an enormous spiral staircase. Descend the structure using objects and mechanisms, restoring the missing rail sections to complete the escape.</dd>
+      <dt>Theme and mood</dt><dd>Exploration, adventure and riddles with historic and mysterious elements. Discovery and challenge, with tension during the descent.</dd>
+      <dt>Spaces</dt><dd><ul class="plain">
+        <li><strong>Convent</strong> — old, with many rooms and corridors to explore to find the secret entrance.</li>
+        <li><strong>Spiral staircase</strong> — a huge structure with old scaffolding and gaps that make the descent a challenge. A dark area.</li>
+        <li><strong>Scaffolding and platforms</strong> — some sections allow a quick descent; others force you up and down, creating a vertical maze.</li>
+        <li><strong>Treasure rail</strong> — at the bottom of the spiral, the remains of an old rail system pirates used to haul treasure. Missing parts must be restored.</li>
+      </ul></dd>
+      <dt>Key items</dt><dd><strong>Rail fragments</strong> to find and fit into the missing sections. <strong>Activation mechanisms</strong> — levers that open passages or activate platforms. <strong>Mine carts</strong> — carry treasure along the rail and then to the ship.</dd>
+      <dt>Mechanics</dt><dd>Environmental exploration to find the secret entrance. Vertical movement with impassable gaps that force you to look for alternate routes. Rail restoration puzzles. Pulling levers and mechanisms to unlock areas.</dd>
+      <dt>Flow</dt><dd><ol class="flow">
+        <li>Exploring the convent's rooms and solving riddles to open the secret entrance.</li>
+        <li>Descending the spiral, facing gaps and platforms in a vertical maze.</li>
+        <li>Restoring the rail on reaching the bottom of the spiral.</li>
+        <li>Activating mechanisms that get the mine carts moving.</li>
+        <li>Ends with the rails restored and the carts in position.</li>
+      </ol></dd>
+      <dt>Resources</dt><dd><strong>Art</strong> — colonial convent with old religious elements, spiral staircase and aged scaffolding, rails, levers and fragments; visual effects for activation and transport. <strong>Programming</strong> — vertical movement, rail restoration logic, optimized maze navigation. <strong>QA</strong> — vertical navigation, puzzle interaction, mobile performance.</dd>
+    </dl>
+    <div class="note note--open">
+      <h4>Sheet still to be enriched</h4>
+      <p>This is «The Convent» from the original document, now merged with the real <strong>La Popa Convent</strong> in Cartagena. Still to incorporate: the NPC who tells the legend of <strong>la Sarnosa</strong>, the confirmation that the «distinguished ancestor» who funded the convent was Rodrigo Cogollo himself, and Cogollo's first failed attempt to reach the caverns from this very place. See <a href="#historia">Beat sheet — level by level</a> for full detail.</p>
+    </div>
+  </article>
+
+  <!-- L9 -->
+  <article class="level">
+    <div class="level__head">
+      <div class="level__num">09</div>
+      <div class="level__id">
+        <h3>The Castle (Fort)</h3>
+        <div class="level__meta"><span class="level__pc">Playable: Julien</span><span class="level__tag">Race against time</span></div>
+      </div>
+    </div>
+    <dl class="spec">
+      <dt>Objective</dt><dd>The boy must stop the neighbor and his henchmen before they reach the ship, using mechanics and elements of the environment to block their progress.</dd>
+      <dt>Theme and mood</dt><dd>Suspense and action. Tension and urgency, with a sense of challenge: you have to act fast.</dd>
+      <dt>Spaces</dt><dd>The fort as a maze of dark corridors, locked doors and strategic rooms. Key elements: locks, traps and mechanisms to flood corridors or alert the guards.</dd>
+      <dt>Key items</dt><dd><strong>Locks</strong> to shut doors. <strong>Traps</strong> to create obstacles. <strong>Water sources</strong> to flood corridors.</dd>
+      <dt>Mechanics</dt><dd><strong>Countdown</strong> showing the time left before the neighbor reaches the ship. <strong>Environmental interaction</strong> to manipulate objects and trigger mechanisms. <strong>Using adjectives</strong>: learned vocabulary describes objects and actions, so the player recognizes their interactions.</dd>
+      <dt>Flow</dt><dd><ol class="flow">
+        <li>The boy is in the fort, overhearing the plans of the neighbor and his henchmen.</li>
+        <li>He explores quickly and uses the key items to shut doors and create obstacles.</li>
+        <li>He finds the water source and activates it to flood the henchmen's path.</li>
+        <li>He uses mechanisms to alert the guards, creating distractions that slow the neighbor down.</li>
+        <li>He manages to stop him just before he reaches the ship.</li>
+      </ol></dd>
+      <dt>Resources</dt><dd><strong>Art</strong> — the fort's walls, floors and ceilings with dark, medieval elements; torches, doors and guard uniforms. <strong>Programming</strong> — countdown system, environmental interactions, AI for the neighbor and his henchmen reacting to the player's actions. <strong>QA</strong> — countdown balance and correct behavior of every interaction.</dd>
+    </dl>
+  </article>
+
+  <!-- L10 -->
+  <article class="level">
+    <div class="level__head">
+      <div class="level__num">10</div>
+      <div class="level__id">
+        <h3>The Ship</h3>
+        <div class="level__meta"><span class="level__pc">Playable: whole family</span><span class="level__tag">Climax</span></div>
+      </div>
+    </div>
+    <dl class="spec">
+      <dt>Objective</dt><dd>Bring every family member together on the ship and solve the two-key riddle. The dynamic involves placing the characters in specific positions and balancing the ship on two large rocks.</dd>
+      <dt>Theme and mood</dt><dd>Family adventure, teamwork and puzzle-solving. Excitement and tension: time is limited and there's urgency.</dd>
+      <dt>Spaces</dt><dd><strong>Ship</strong> — deck, stern and interior, with spaces the characters must move through. <strong>Rocks</strong> — two large rocks holding it up, each with a specific mechanic for balancing the load. <strong>Interactive elements</strong> — crates, ropes and anchors for balancing.</dd>
+      <dt>Key items</dt><dd><strong>Two keys</strong>, needed for the riddle that opens a door on the ship. Movable <strong>balance objects</strong>. <strong>Notes or clues</strong> spread around the environment on how to use the keys and balance the ship.</dd>
+      <dt>Mechanics</dt><dd><strong>Bringing the characters together</strong>: moving each member to the right position. <strong>Environmental puzzles</strong> to use the keys and trigger mechanisms. <strong>Ship balance</strong>: managing weight distribution so it doesn't sink.</dd>
+      <dt>Flow</dt><dd><ol class="flow">
+        <li>The mother arrives from the stern and the son with the neighbor, while the father and daughter come in through the mansion's tunnel.</li>
+        <li>All the members gather on the ship.</li>
+        <li>The two keys are found and used in the right place.</li>
+        <li>One of the rocks holding up the ship gives way: it has to be balanced by moving objects and stationing members in strategic spots.</li>
+        <li>Once the ship is balanced, the final phase unlocks.</li>
+      </ol></dd>
+      <dt>Feedback</dt><dd>Visual indicators highlighting interactive items and the positions where characters must stand. Reaction animations —frustration or joy depending on the outcome—. Sound of the keys unlocking, balance creaks and character dialogue.</dd>
+      <dt>Resources</dt><dd><strong>Art</strong> — a detailed marine environment with deck and stern; design of the two keys and interactive elements; ship-balance visuals with animations of objects falling into the sea. <strong>Programming</strong> — character positioning system, item and key puzzles, and a system that detects weight distribution and adjusts the ship's state accordingly. <strong>QA</strong> — checking all interactions, testing the balance mechanic and performance on different devices.</dd>
+    </dl>
+  </article>
+</section>
+
+<!-- ============ 12 CONVEYANCE ============ -->
+<section id="conveyance">
+  <div class="sec__head"><span class="sec__num">12</span><h2>Conveyance</h2><span class="chip chip--ok">Complete</span></div>
+  <div class="wrap"><p>How the game tells the player what to do without telling them.</p>
+  <ul class="plain">
+    <li><strong>Environmental design and visual cues.</strong> Lighting, architecture and key items guide intuitively, without explicit instructions.</li>
+    <li><strong>Dialogue and audio cues.</strong> Contextual conversations and ambient effects give subtle guidance without breaking immersion.</li>
+    <li><strong>Diegetic objects.</strong> The journal is part of the game world and delivers both plot and clues for solving challenges.</li>
+    <li><strong>Minimalist interface.</strong> Interactive elements are only highlighted when needed.</li>
+    <li><strong>Organic tutorials.</strong> Mechanics are introduced gradually through natural exploration, with no formal interruptions.</li>
+    <li><strong>NPCs as guides.</strong> Secondary characters point the way indirectly, with comments or behaviors that hint at how to progress.</li>
+    <li><strong>Narrative cinematics.</strong> They advance the story and prepare the player for key events, giving emotional context that shapes decisions.</li>
+    <li><strong>Contextual puzzles.</strong> Challenges are woven into the story and environment; they're solved with logic tied to the plot.</li>
+    <li><strong>Family chat.</strong> Simulates communication between family members while each is in a different place in the story. It shows clues diegetically, and part of the narrative also moves forward through it. Technically it's built on <code>StoryManager</code>/<code>StoryFragment</code> (see <a href="#tecnico">Technical and development</a>).</li>
+  </ul></div>
+</section>
+
+<!-- ============ 13 TECHNICAL ============ -->
+<section id="tecnico">
+  <div class="sec__head"><span class="sec__num">13</span><h2>Technical and development</h2><span class="chip chip--wip">Draft</span></div>
+
+  <h3>Screens</h3>
+  <div class="wrap"><ul class="plain">
+    <li>Title screen</li><li>In-game</li><li>Inventory</li><li>Options menu</li><li>Credits</li>
+  </ul></div>
+
+  <h3>Technical base: Tremblay AR is reused</h3>
+  <div class="wrap stack">
+    <p>The studio has already built and shipped the same <strong>pedagogical loop</strong> —discover → save → decipher → complete— in <em>Tremblay AR</em>, the augmented reality (Vuforia) game for the «Halloween» story. The engine, mission system and story system are brought over as a base and adapted; what changes fundamentally is <strong>how the character moves and acts</strong>: from pointing the camera at an Image Target and grabbing/placing objects in AR, to direct third-person control —WASD, orbital camera— over a cast of characters who walk through the environments.</p>
+    <div class="note note--src">
+      <h4>Source</h4>
+      <p>Documented in <code>tremblay ar/AR-tremblay-game/plan-desarrollo/</code>, especially <code>00-vision-general.md</code>. Live code reference in <code>Tremblay-AR/Assets/Scripts</code>.</p>
+    </div>
+  </div>
+
+  <div class="tbl-scroll wide">
+    <table>
+      <thead><tr><th>Tremblay AR piece</th><th>What it does today</th><th>How it adapts to the Emerald Chest</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Engine</strong></td><td>Unity 6, Vuforia Engine for AR, new Input System, uGUI + TextMeshPro.</td><td>Unity stays as the engine. Vuforia is removed entirely —no camera, no augmented reality— and the Input System now handles WASD movement + orbital camera on desktop, and on-screen virtual controls (joystick + touch buttons) on mobile.</td></tr>
+        <tr><td><strong>GameObjectManager</strong></td><td>Source of truth for game objects: name and color in ES/EN, audio, prefab, sprite, whether the player has already saved it.</td><td>Same role for every interactive object in the levels: Spanish noun + adjective, pronunciation audio, sprite/prefab. It's the direct basis of the Emerald Chest's <a href="#mecanicas">Interaction and learning</a> mechanic.</td></tr>
+        <tr><td><strong>MissionManager + Mission (ScriptableObject)</strong></td><td>Missions with text parts and drop «sockets», activation through dependencies (from start / on saving an object / on deciphering another mission), and two phases: deciphering (UI, drag and drop) and completion (AR, grab and place on a target).</td><td>The UI deciphering already <em>is</em> the GDD's <strong>Decipher</strong> mechanic (drag image to socket, «La puerta del ángel en el convento»). The completion phase stops being «place on an Image Target in AR» and becomes «bring the item to the right spot in the environment, walking there» —including the NPCs and levers of levels 05–10—. The mission dependency system (<code>tipoActivacion</code>, <code>misionRequeridaID</code>) works as-is to chain the ten levels.</td></tr>
+        <tr><td><strong>StoryManager + StoryFragment</strong></td><td>Queues and plays narrative story fragments (text + audio), namespaced per story, without repeating what's already been seen.</td><td><strong>Confirmed:</strong> it simulates the <a href="#mecanicas">family chat</a>. Each level is played with a different character or pair, and at certain moments <code>fragmentoAlDescifrar</code> / <code>fragmentoAlCompletar</code> fires a fragment as a chat message from whoever is elsewhere in the story, giving context or help. Per-story namespacing becomes per-level/chapter namespacing.</td></tr>
+        <tr><td><strong>Multi-story (<code>CuentoActual</code>, <code>cuentos[]</code> filters)</strong></td><td>Objects and missions are filtered by <code>cuentoID</code>; story progress is saved per story.</td><td>The Emerald Chest isn't a collection of stories but a 10-level campaign, yet the same filtering mechanism works to split content —vocabulary, missions, fragments— by level instead of by story.</td></tr>
+        <tr><td><strong>JSON persistence</strong></td><td><code>objetos_guardados.json</code> (objects + deciphered/completed missions), <code>story_progress_&lt;cuento&gt;.json</code>, seeded from <code>StreamingAssets</code>.</td><td>The same save scheme works for the Emerald Chest's vocabulary journal and level progress.</td></tr>
+        <tr><td><strong>Mission feedback</strong></td><td>Detailed message on checking: distinguishes correct, misplaced (swap), wrong and empty items.</td><td>Applies equally to each level's decipher puzzles —for example, the Mermaid Fountain riddle or the final tunnel riddle.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>The character controller already has its own prototype</h3>
+  <div class="wrap stack">
+    <p>In Tremblay AR the player doesn't move a character: they point the camera and grab/drop objects on physical markers. The Emerald Chest needs real third-person character control, and unlike the other systems, <strong>this piece doesn't come from Tremblay AR but already has its own prototype</strong> in <code>My project/Assets/Scripts/Player/</code> — a separate Unity project, specific to the Emerald Chest.</p>
+  </div>
+  <div class="tbl-scroll wide">
+    <table>
+      <thead><tr><th>Script</th><th>What it handles</th></tr></thead>
+      <tbody>
+        <tr><td><code>PlayerStateMachine</code></td><td>Character state machine: <code>Locomotion</code> / <code>Air</code> / <code>Crouch</code> / <code>Ladder</code>, on top of <code>CharacterController</code>.</td></tr>
+        <tr><td><code>PlayerInputReader</code></td><td>Reads the new Input System (<code>PlayerControls.IPlayerActions</code>): move, look, sprint, crouch and jump — already mapped to WASD/Shift/Ctrl/Space.</td></tr>
+        <tr><td><code>PlayerLocomotion</code></td><td>Camera-relative movement with speed and rotation smoothing.</td></tr>
+        <tr><td><code>PlayerGravityJump</code></td><td>Jump with coyote time and jump buffer.</td></tr>
+        <tr><td><code>GroundChecker</code> / <code>LedgeAssist</code></td><td>Ground detection and ledge/edge assist.</td></tr>
+        <tr><td><code>LadderController</code> / <code>LadderZone</code></td><td>Climbing up and down ladders — directly usable for the Level 08 spiral staircase.</td></tr>
+        <tr><td><code>PlayerAnimator</code></td><td>Bridge to the Animator parameters (speed, jump, crouch, climb).</td></tr>
+        <tr><td><code>PlayerConfig</code> (ScriptableObject)</td><td>Walk/run/crouch speeds, jump height and gravity, configurable without touching code.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="wrap stack">
+    <p>What still has no prototype:</p>
+    <ul class="plain">
+      <li><strong>Third-person orbital camera</strong> — the controller already moves the character relative to a camera, but the camera orbit/rig itself isn't among these scripts.</li>
+      <li><strong>Mobile virtual controls</strong> — <code>PlayerInputReader</code> uses the new Input System, which does support touch bindings, but the on-screen joystick/buttons aren't implemented.</li>
+      <li><strong>Dual control</strong> — Level 07 requires switching between father and daughter with different abilities; there's no precedent in Tremblay AR or in this prototype.</li>
+      <li><strong>Stealth</strong> — detection bar, patrol routes and NPC AI for Level 05.</li>
+    </ul>
+  </div>
+
+  <h3>Open decisions</h3>
+  <ul class="todo-list wide">
+    <li><b>Virtual control layout</b><span>The approach is confirmed —joystick + touch buttons on mobile, keyboard on desktop—; the exact on-screen layout is still missing: joystick position, size and placement of the run/crouch/jump/interact buttons, and how they coexist with the inventory and journal on small screens.</span></li>
+    <li><b>Orbital camera</b><span>The character controller exists; the orbital camera rig to go with it is missing.</span></li>
+    <li><b>Cinematic trigger</b><span><code>StoryManager</code> already has a confirmed owner —the family chat—. Still to decide which system triggers the Captain's six past-timeline cinematics: the same <code>StoryManager</code> on a channel separate from the chat, or a separate cinematic player? See the mapping in <a href="#tramas">The two timelines</a>.</span></li>
+    <li><b>Vocabulary persistence</b><span>The journal and the victory conditions depend on a record of learned words. The <code>objetos_guardados.json</code> JSON scheme is a direct starting point; it needs to be extended to nouns/adjectives per level.</span></li>
+    <li><b>The Banquet — interaction details</b><span>The frog hunt has a working prototype; The Banquet has a complete flow design (decipher recipe → pantry → prepare → dish or lost ingredients) but is missing the concrete chop/boil/mash/mix gestures, the number of recipes and whether cooking time runs in real time. See <a href="#niveles">Level 03 · The Mansion</a>.</span></li>
+    <li><b>Inherited tech debt</b><span>Tremblay AR documents a deliberate «last-wins» singleton pattern (don't change it without understanding the consequences, see <code>InputRouter.Awake()</code>) and unresolved ES/EN audio that isn't differentiated. Worth checking whether these apply to the new project too or get fixed once and for all.</span></li>
+  </ul>
+
+  <div class="note note--src">
+    <h4>Already decided in other sections</h4>
+    <p><strong>Area loading</strong> when passing through doors, to optimize memory and avoid long loads. <strong>Accessibility</strong>: clear, adjustable typography. <strong>Mobile optimization</strong> verified by QA on every level. <strong>Engine:</strong> Unity, inherited from Tremblay AR. <strong>Platforms:</strong> Android and iOS with touch virtual controls, and a desktop build with keyboard (WASD/Shift/Ctrl/Space) and mouse for the camera.</p>
+  </div>
+</section>
+
+<!-- ============ 14 ART AND AUDIO ============ -->
+<section id="arte">
+  <div class="sec__head"><span class="sec__num">14</span><h2>Art and audio</h2><span class="chip chip--todo">To be defined</span></div>
+
+  <h3>Visual style</h3>
+  <div class="wrap stack">
+    <p>Stylized cartoon on a low-poly base with hand-painted textures, in the vein of <em>Arcane</em>. Stylized art drawn from real Cartagena references. A vibrant palette and soft lighting; environments evolve from the historic and everyday toward the magical as the story progresses. The cinematics use a different register: animated comic panels.</p>
+  </div>
+
+  <h3>Still to specify</h3>
+  <ul class="todo-list wide">
+    <li><b>UI / HUD</b><span>Undefined. It must cover at least: persistent inventory, journal icon, camera icon, the Level 05 detection bar, the Level 03 and 09 counters, and the decipher pop-up.</span></li>
+    <li><b>Asset list — characters</b><span>Not consolidated. There are 4 playable leads, Leti, the neighbor and his staff, and about 15 listed NPCs, each with an animation set still to define.</span></li>
+    <li><b>Asset list — environments</b><span>Ten levels with spaces already described level by level, but no consolidated list or estimate.</span></li>
+    <li><b>Asset list — props</b><span>Each interactive item also needs its noun + adjective pair and its Spanish voice-over.</span></li>
+    <li><b>Promotional material</b><span>Undefined.</span></li>
+    <li><b>Musical style</b><span>Each level specifies its sound intent, but the overall musical direction and track list are missing.</span></li>
+    <li><b>Sound effects</b><span>No consolidated list; effects are described in each level and in the six cinematics.</span></li>
+    <li><b>Voice</b><span>Undefined. It's critical: all of the game's vocabulary and the six cinematics are voiced in Spanish. Number of voices, casting and accent still to decide.</span></li>
+  </ul>
+</section>
+
+<!-- ============ 15 SCOPE ============ -->
+<section id="alcance">
+  <div class="sec__head"><span class="sec__num">15</span><h2>Scope and team</h2><span class="chip chip--wip">Draft</span></div>
+
+  <h3>Platforms</h3>
+  <div class="wrap"><p>Android and iOS with touch virtual controls, and a desktop build with keyboard and mouse.</p></div>
+
+  <h3>Team</h3>
+  <div class="tbl-scroll wide">
+    <table>
+      <thead><tr><th>Person</th><th>Role</th><th>Responsibility</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Jaime Meza</strong></td><td>Project director</td><td>Project coordination and management</td></tr>
+        <tr><td><strong>Patricia Domínguez</strong></td><td>Pedagogical development</td><td>Implementation of teaching mechanics</td></tr>
+        <tr><td><strong>Mateo Meza</strong></td><td>Level designer</td><td>Level modeling and assembly</td></tr>
+        <tr><td><strong>Cristian Vak</strong></td><td>2D artist</td><td>Concept art, levels and props</td></tr>
+        <tr><td><strong>Juan José</strong></td><td>3D modeler</td><td>3D modeling of characters, environments and props</td></tr>
+        <tr><td><strong>Thomas</strong></td><td>Programmer</td><td>Gameplay and interface development</td></tr>
+        <tr><td><strong>Toby</strong></td><td>Programmer</td><td>Gameplay and interface development</td></tr>
+        <tr><td><strong>Luisa</strong></td><td>Designer</td><td>To be specified — game design / UI</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Still undefined</h3>
+  <ul class="todo-list wide">
+    <li><b>Team surnames</b><span>Juan José, Thomas, Toby and Luisa were recorded by first name only.</span></li>
+    <li><b>Luisa's scope</b><span>«Designer» role not specified: level design, UI/UX or narrative design.</span></li>
+    <li><b>Timeline</b><span>No dates. The document's schedule is still a template.</span></li>
+    <li><b>Playtime</b><span>Not estimated. Only Level 04 has a stated length: 2–3 minutes.</span></li>
+    <li><b>Cost</b><span>No budget.</span></li>
+    <li><b>Schedule</b><span>Tasks and deliverables to be defined. Version milestones already named: Prototype, Alpha, Beta, Release.</span></li>
+  </ul>
+</section>
+
+<!-- ============ 16 BUSINESS ============ -->
+<section id="negocio">
+  <div class="sec__head"><span class="sec__num">16</span><h2>Monetization</h2><span class="chip chip--wip">Draft</span></div>
+  <div class="wrap">
+    <p>The game will be <strong>pay to play</strong>. Around the main product:</p>
+    <ul class="plain">
+      <li><strong>Patreon</strong> — a project profile for the community that follows development.</li>
+      <li><strong>Interactive website</strong> with minigames, story and art, for school use.</li>
+      <li><strong>Papercraft and foldables</strong> as complementary physical material.</li>
+      <li><strong>E-commerce</strong> with merchandising.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ 17 OPEN ITEMS ============ -->
+<section id="pendientes">
+  <div class="sec__head"><span class="sec__num">17</span><h2>Open items in the document</h2><span class="chip chip--wip">Living</span></div>
+  <div class="wrap"><p>Consolidated work list, ordered by what blocks the most downstream decisions.</p></div>
+
+  <h3>Narrative</h3>
+  <ul class="todo-list wide">
+    <li><b>Validate the hinge mapping</b><span>Confirm or reorder the proposal of 6 cinematics across the 10 possible transitions between levels. See <a href="#tramas">The two timelines</a>.</span></li>
+    <li><b>Transitions without a cinematic</b><span>02→03, 06→07 and 08→09 remain purely present-day progress in the current proposal. Confirm whether that's right.</span></li>
+    <li><b>Exact level of the Gorrión = neighbor reveal</b><span>It's settled that the neighbor descends from José Gorrión; the level where the family reads that part of the journal still needs fixing.</span></li>
+    <li><b>A story for Lucía</b><span>Étienne, Éliane and Julien have their own story; she doesn't. With her arc now defined, it's the missing material to put her on par with the rest.</span></li>
+    <li><b>Update the Christmas story</b><span>It calls the boy «Tommy» throughout; it needs to change to Julien so it doesn't contradict the GDD.</span></li>
+    <li><b>Final script for Cinematics 1, 2, 5 and 6</b><span>The changes from <em>borrador-historia-capitan-traicion.md</em> are already integrated as working beats and dialogue; a final script pass is still needed.</span></li>
+    <li><b>Cogollo's false identity</b><span>He presents himself as a «wealthy outsider» when buying the mansion, but has no defined name or alias yet.</span></li>
+    <li><b>Source of the book the neighbor takes</b><span>Different from Cogollo's journal — its content and where it comes from within the Gorrión line are still undefined.</span></li>
+  </ul>
+
+  <h3>Design</h3>
+  <ul class="todo-list wide">
+    <li><b>Vocabulary curriculum</b><span>There's no list of nouns and adjectives per level, even though the victory conditions depend on it.</span></li>
+    <li><b>Solution to the fountain riddle</b><span>Level 03 leaves the «Solving the riddle» step marked with a question mark in the original.</span></li>
+    <li><b>Cooking minigame</b><span>Concept confirmed —collect ingredients and prepare recipes—, in Level 03 as well. The concrete design is missing: how many recipes, how ingredients are combined/ordered, and whether there's time pressure like in the frog hunt.</span></li>
+    <li><b>Horror register in Level 06</b><span>Reconcile the requested suspense with the E / PEGI 7 rating.</span></li>
+    <li><b>The drone in Levels 05 and 09</b><span>Confirmed as the tool for the fountain minigame (Level 03). Julien also plays the stealth level (05) and the fort countdown (09): still to define what the drone does there —scouting patrol routes and cameras, creating distractions, reaching inaccessible spots— and whether it has limits (battery, range, noise) that make it a resource to manage.</span></li>
+    <li><b>Drone controls</b><span>Flying it is a different control mode from the character on foot. Define how you enter and leave that mode, and its scheme on keyboard and virtual controls.</span></li>
+    <li><b>Playable character in Levels 04 and 08</b><span>The other levels state it; these two don't.</span></li>
+  </ul>
+
+  <h3>Production</h3>
+  <ul class="todo-list wide">
+    <li><b>Third-person character controller</b><span>Already has a working prototype (movement, jump, crouch, ladders) in <code>My project/Assets/Scripts/Player/</code>. Still missing: the orbital camera, mobile virtual controls, dual control (Level 07) and stealth (Level 05). See <a href="#tecnico">Technical and development</a>.</span></li>
+    <li><b>Family chat system</b><span>Tremblay AR's <code>StoryManager</code>/<code>StoryFragment</code> is adapted to simulate the chat between family members: each level is played with a different character, and at certain moments a fragment fires as a chat message giving context or help from whoever is elsewhere in the story.</span></li>
+    <li><b>Cinematic trigger</b><span>Still unresolved whether the six past-timeline cinematics use the same <code>StoryManager</code> on a channel separate from the chat, or a different system, according to the mapping in <a href="#tramas">The two timelines</a>.</span></li>
+    <li><b>Voice direction</b><span>All vocabulary and the six cinematics are voiced.</span></li>
+    <li><b>Asset lists</b><span>Characters, environments, props and promotional.</span></li>
+    <li><b>Schedule and budget</b><span>Still a template since v1.0.</span></li>
+  </ul>
+
+  <h3>Version history</h3>
+  <div class="tbl-scroll wide">
+    <table>
+      <thead><tr><th>Version</th><th>Milestone</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td class="mono">V1.0</td><td>Prototype</td><td>Base document, 2024-09-10</td></tr>
+        <tr><td class="mono">V1.1</td><td>Alpha</td><td>To be defined</td></tr>
+        <tr><td class="mono">V1.2</td><td>Beta</td><td>To be defined</td></tr>
+        <tr><td class="mono">V1.3</td><td>Release</td><td>To be defined</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<footer>
+  <span>Media Tech Tucán © 2024</span>
+  <span>Hola Spanish Classes · Game Crafters</span>
+</footer>
+
+</main>
+</div>
+
+<div class="char-modal-overlay" id="charModalOverlay" hidden>
+  <div class="char-modal" role="dialog" aria-modal="true" aria-labelledby="charModalName">
+    <button class="char-modal__close" id="charModalClose" aria-label="Close profile">✕</button>
+    <div class="char-modal__portrait">
+      <img id="charModalImg" alt="">
+      <div class="char-modal__fallback" id="charModalFallback">?</div>
+    </div>
+    <div class="char-modal__body" id="charModalBody"></div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var overlay = document.getElementById('charModalOverlay');
+  var closeBtn = document.getElementById('charModalClose');
+  var imgEl = document.getElementById('charModalImg');
+  var fallbackEl = document.getElementById('charModalFallback');
+  var bodyEl = document.getElementById('charModalBody');
+  var lastFocused = null;
+
+  function openModal(card){
+    var h4 = card.querySelector('h4');
+    var initial = h4 ? h4.textContent.trim().charAt(0) : '?';
+    bodyEl.innerHTML = card.innerHTML;
+    fallbackEl.textContent = initial;
+    imgEl.removeAttribute('src');
+    imgEl.hidden = true;
+    fallbackEl.hidden = false;
+    var src = card.getAttribute('data-img');
+    if(src){
+      imgEl.onload = function(){ imgEl.hidden = false; fallbackEl.hidden = true; };
+      imgEl.onerror = function(){ imgEl.hidden = true; fallbackEl.hidden = false; };
+      imgEl.src = src;
+    }
+    lastFocused = document.activeElement;
+    overlay.hidden = false;
+    document.body.style.overflow = 'hidden';
+    closeBtn.focus();
+  }
+  function closeModal(){
+    overlay.hidden = true;
+    document.body.style.overflow = '';
+    imgEl.removeAttribute('src');
+    if(lastFocused && lastFocused.focus) lastFocused.focus();
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('#cast-familia .card--clickable'), function(card){
+    card.addEventListener('click', function(){ openModal(card); });
+    card.addEventListener('keydown', function(e){
+      if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); openModal(card); }
+    });
+  });
+  closeBtn.addEventListener('click', closeModal);
+  overlay.addEventListener('click', function(e){ if(e.target === overlay) closeModal(); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && !overlay.hidden) closeModal(); });
+})();
+</script>
+
+<script>
+(function(){
+  var links = Array.prototype.slice.call(document.querySelectorAll('#toc a'));
+  var map = {};
+  links.forEach(function(a){
+    var el = document.querySelector(a.getAttribute('href'));
+    if(el){ map[el.id] = a; }
+  });
+  var ids = Object.keys(map);
+  if(!ids.length || !('IntersectionObserver' in window)) return;
+  var visible = {};
+  var obs = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ visible[e.target.id] = e.isIntersecting; });
+    var current = null;
+    for(var i=0;i<ids.length;i++){ if(visible[ids[i]]){ current = ids[i]; break; } }
+    links.forEach(function(a){ a.classList.remove('on'); });
+    if(current && map[current]) map[current].classList.add('on');
+  }, {rootMargin:'-10% 0px -75% 0px', threshold:0});
+  ids.forEach(function(id){ obs.observe(document.getElementById(id)); });
+})();
+</script>

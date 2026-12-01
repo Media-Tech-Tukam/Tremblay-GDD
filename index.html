@@ -101,6 +101,11 @@ html{scroll-behavior:smooth}
 .rail a{display:block;padding:3px 0 3px 11px;border-left:2px solid transparent;color:var(--ink-500);text-decoration:none;font-size:13.4px;line-height:1.45}
 .rail a:hover{color:var(--ink-900)}
 .rail a.on{color:var(--esm-ink);border-left-color:var(--esm);font-weight:600}
+.cover__top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.lang-switch{display:inline-flex;gap:2px;border:1px solid var(--rule);border-radius:99px;padding:2px;background:var(--surface);font-family:var(--mono);font-size:10px;letter-spacing:.1em;font-weight:600}
+.lang-switch a,.lang-switch span{padding:4px 11px;border-radius:99px;text-decoration:none;color:var(--ink-500);line-height:1.4}
+.lang-switch a:hover{color:var(--ink-900)}
+.lang-switch span[aria-current]{background:var(--esm);color:var(--surface)}
 .main{padding:0 40px 140px;min-width:0}
 .wrap{max-width:var(--measure)}
 .wide{max-width:min(880px,100%)}
@@ -325,7 +330,10 @@ footer span{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-tran
 <main class="main">
 
 <header class="cover">
-  <div class="cover__kicker">Game Design Document · v1.0 Prototype</div>
+  <div class="cover__top">
+    <div class="cover__kicker">Game Design Document · v1.0 Prototype</div>
+    <nav class="lang-switch" aria-label="Idioma"><span aria-current="true">ES</span><a href="index-en.html" hreflang="en" lang="en">EN</a></nav>
+  </div>
   <h1>Los Tremblay y el <span>Cofre Esmeralda</span></h1>
   <p class="cover__lede">Una aventura gráfica que ayuda a los estudiantes de español a interiorizar el idioma mientras se divierten en una trepidante caza del tesoro por Cartagena.</p>
   <dl class="facts">

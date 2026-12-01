@@ -1,6 +1,11 @@
 # Los Tremblay y el Cofre Esmeralda — GDD
 
-Game Design Document publicado como página web estática (un solo archivo `index.html`).
+Game Design Document publicado como página web estática, en dos idiomas:
+
+- `index.html` — versión en español (original)
+- `index-en.html` — versión en inglés
+
+Las dos tienen un selector **ES · EN** en la portada. Cualquier cambio de contenido debe aplicarse en **ambos archivos** para que no se desincronicen. Los diálogos que se locutan en el juego se mantienen en español en la versión inglesa, con su traducción debajo.
 
 ## Publicar / actualizar
 
